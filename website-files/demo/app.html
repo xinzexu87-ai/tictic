@@ -1,0 +1,498 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tic Tic · Interactive local demo</title><style>
+*{box-sizing:border-box}body{margin:0;background:#dae7f1;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#15324d}button{cursor:pointer;font-family:inherit}button:disabled{cursor:default}button,input{border:0}.preview-bar{background:#15324d;color:white;padding:16px 24px;font-size:13px}.preview-bar strong{display:block}.preview-bar span{color:#c5d6e5;font-size:12px}.phone{--rpx:.52px;max-width:390px;margin:28px auto;border-radius:32px;overflow:hidden;box-shadow:0 25px 85px #15324d20;min-height:844px}.wx-nav{display:flex;justify-content:space-between;padding:18px 22px 8px;font-weight:600;font-size:14px}.wx-capsule{letter-spacing:3px;border:1px solid #d3e0eb;border-radius:25px;padding:0 12px;font-size:13px}input{outline:0;font-family:inherit}input:focus{box-shadow:0 0 0 2px #087fe7}button:focus-visible{outline:2px solid #087fe7;outline-offset:3px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#15324d;color:white;border-radius:12px;padding:14px 20px;max-width:90%;z-index:100}.preview-foot{text-align:center;color:#62798b;font-size:12px;margin:25px auto 40px;max-width:380px;line-height:1.6}input[type=digit]{appearance:textfield}@media(max-width:500px){.phone{--rpx:calc(100vw / 750);max-width:100%;border-radius:0;margin:0;box-shadow:none}.preview-bar{padding:12px 16px}.preview-foot{padding:0 20px}}
+.phone { background: #f4f7f6; color: #15324d; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: calc(28 * var(--rpx)); }
+div, button, input { box-sizing: border-box; }
+button { margin: 0; padding: 0; border-radius: calc(24 * var(--rpx)); font-size: calc(28 * var(--rpx)); font-weight: 600; line-height: 1.4; }
+button::after { border: 0; }
+button[disabled] { opacity: .42; }
+
+.shell { max-width: calc(880 * var(--rpx)); margin: 0 auto; padding: calc(30 * var(--rpx)) calc(30 * var(--rpx)) calc(54 * var(--rpx)); padding-bottom: calc(calc(54 * var(--rpx)) + env(safe-area-inset-bottom)); }
+.masthead { display: flex; justify-content: space-between; align-items: center; margin-bottom: calc(54 * var(--rpx)); }
+.brand { display: flex; align-items: center; gap: calc(14 * var(--rpx)); font-size: calc(44 * var(--rpx)); font-weight: 700; letter-spacing: calc(-2 * var(--rpx)); color: #087fe7; white-space:nowrap; flex-shrink:0; }
+.brand-mark { background: #087fe7; width: calc(60 * var(--rpx)); height: calc(60 * var(--rpx)); border-radius: calc(20 * var(--rpx)); display: flex; align-items: center; justify-content: center; }
+.brand-drop { width: calc(24 * var(--rpx)); height: calc(31 * var(--rpx)); border-radius: 75% 25% 65% 50%; background: #fff; transform: rotate(-38deg); }
+.connection { display: flex; align-items: center; gap: calc(10 * var(--rpx)); background: #e4edf5; color: #62798b; padding: calc(14 * var(--rpx)) calc(20 * var(--rpx)); border-radius: calc(40 * var(--rpx)); font-size: calc(22 * var(--rpx)); }
+.connection.is-live { color: #147d65; background: #e0f2eb; }
+.status-dot { width: calc(12 * var(--rpx)); height: calc(12 * var(--rpx)); background: #8ea1b0; border-radius: 100%; flex-shrink: 0; }
+.is-live .status-dot, .status-dot.green { background: #249b7b; box-shadow: 0 0 0 calc(6 * var(--rpx)) rgba(36,155,123,.08); }
+.page-heading { display: flex; align-items: center; gap: calc(20 * var(--rpx)); margin-bottom: calc(34 * var(--rpx)); }
+.eyebrow { display: block; font-size: calc(19 * var(--rpx)); font-weight: 650; letter-spacing: calc(2 * var(--rpx)); color: #62798b; }
+.page-title { display: block; font-size: calc(39 * var(--rpx)); line-height: 1.25; font-weight: 650; letter-spacing: calc(-1 * var(--rpx)); margin-top: calc(12 * var(--rpx)); }
+.back { width: calc(64 * var(--rpx)); height: calc(76 * var(--rpx)); background: #fff; border: calc(1 * var(--rpx)) solid #dce9f5; color: #087fe7; font-size: calc(54 * var(--rpx)); flex-shrink: 0; }
+.sensor-row { display: flex; align-items: center; width: 100%; text-align: left; padding: calc(30 * var(--rpx)) calc(24 * var(--rpx)); margin-bottom: calc(20 * var(--rpx)); background: #fff; border: calc(1 * var(--rpx)) solid #dce9f5; box-shadow: 0 calc(5 * var(--rpx)) calc(14 * var(--rpx)) rgba(41,77,107,.025); color: #15324d; min-height: calc(144 * var(--rpx)); }
+.sensor-icon { width: calc(72 * var(--rpx)); height: calc(76 * var(--rpx)); background: #edf7ff; border-radius: calc(23 * var(--rpx)); display: flex; align-items: center; justify-content: center; color: #087fe7; flex-shrink: 0; margin-right: calc(22 * var(--rpx)); }
+.temperature-icon { font-size: calc(72 * var(--rpx)); font-weight: 400; padding-top: calc(20 * var(--rpx)); }
+.row-copy { flex: 1; min-width: 0; }
+.row-title { display: block; font-size: calc(29 * var(--rpx)); font-weight: 650; }
+.row-caption { display: block; font-size: calc(20 * var(--rpx)); color: #62798b; font-weight: 400; margin-top: calc(7 * var(--rpx)); }
+.row-value { font-size: calc(31 * var(--rpx)); font-weight: 650; white-space: nowrap; margin-left: calc(8 * var(--rpx)); }
+.small-unit { font-size: calc(21 * var(--rpx)); margin-left: calc(4 * var(--rpx)); font-weight: 400; color: #62798b; }
+.row-status { font-size: calc(22 * var(--rpx)); color: #147d65; margin-left: calc(8 * var(--rpx)); }
+.chevron { color: #8faac0; font-size: calc(40 * var(--rpx)); margin-left: calc(18 * var(--rpx)); font-weight: 400; }
+.drop, .large-drop { width: calc(24 * var(--rpx)); height: calc(34 * var(--rpx)); background: #36a5f0; border-radius: 70% 30% 65% 50%; transform: rotate(-38deg); }
+.mini-tank { width: calc(32 * var(--rpx)); height: calc(38 * var(--rpx)); border: calc(3 * var(--rpx)) solid #087fe7; border-top: 0; border-radius: 0 0 calc(8 * var(--rpx)) calc(8 * var(--rpx)); position: relative; overflow: hidden; }
+.mini-fill { position: absolute; bottom: 0; width: 100%; height: 38%; background: #7bcafa; }
+.mini-fill.full { height: 90%; }
+.card, .route-card { background: #fff; border: calc(1 * var(--rpx)) solid #dce9f5; border-radius: calc(28 * var(--rpx)); padding: calc(32 * var(--rpx)); margin-bottom: calc(24 * var(--rpx)); }
+.route-card { margin-top: calc(40 * var(--rpx)); }
+.card-top { display: flex; align-items: center; justify-content: space-between; }
+.mode-badge { background: #f0f6fc; color: #62798b; font-size: calc(21 * var(--rpx)); padding: calc(9 * var(--rpx)) calc(15 * var(--rpx)); border-radius: calc(12 * var(--rpx)); }
+.route-line { display: flex; align-items: center; gap: calc(16 * var(--rpx)); font-size: calc(40 * var(--rpx)); font-weight: 650; margin: calc(28 * var(--rpx)) 0 calc(12 * var(--rpx)); }
+.route-dot { width: calc(16 * var(--rpx)); height: calc(16 * var(--rpx)); background: #087fe7; border-radius: 100%; box-shadow: 0 0 0 calc(8 * var(--rpx)) #eaf5ff; margin-left: calc(8 * var(--rpx)); }
+.muted { display: block; font-size: calc(24 * var(--rpx)); color: #62798b; line-height: 1.65; }
+.primary { width: 100%; padding: calc(26 * var(--rpx)) calc(14 * var(--rpx)); background: #087fe7; color: #fff; min-height: calc(88 * var(--rpx)); }
+.valve-button { margin-top: calc(30 * var(--rpx)); }
+.fine-print { display: block; font-size: calc(20 * var(--rpx)); color: #8295a4; text-align: center; line-height: 1.6; margin-top: calc(19 * var(--rpx)); }
+.footer { display: flex; align-items: center; justify-content: center; gap: calc(14 * var(--rpx)); color: #8295a4; font-size: calc(21 * var(--rpx)); margin: calc(32 * var(--rpx)) calc(6 * var(--rpx)) 0; line-height: 1.5; }
+.text-button { background: transparent; color: #087fe7; font-size: calc(24 * var(--rpx)); text-align: left; margin-top: calc(16 * var(--rpx)); padding: calc(10 * var(--rpx)) 0; }
+.centered { text-align: center; width: 100%; }
+.notice { background: #e4f1fc; border: calc(1 * var(--rpx)) solid #cbdef0; border-radius: calc(24 * var(--rpx)); padding: calc(28 * var(--rpx)); margin-bottom: calc(24 * var(--rpx)); color: #62798b; font-size: calc(24 * var(--rpx)); line-height: 1.6; }
+.notice-title { color: #15324d; font-weight: 650; margin-bottom: calc(6 * var(--rpx)); }
+.temperature-grid { display: flex; gap: calc(20 * var(--rpx)); }
+.temperature-card { width: calc(50% - calc(10 * var(--rpx))); padding: calc(28 * var(--rpx)) calc(22 * var(--rpx)); }
+.temperature-card .eyebrow { font-size: calc(17 * var(--rpx)); letter-spacing: calc(1 * var(--rpx)); }
+.big-number { font-size: calc(70 * var(--rpx)); font-weight: 600; letter-spacing: calc(-3 * var(--rpx)); margin: calc(26 * var(--rpx)) 0 calc(10 * var(--rpx)); white-space: nowrap; }
+.number-unit { font-size: calc(26 * var(--rpx)); letter-spacing: 0; color: #8295a4; margin-left: calc(7 * var(--rpx)); }
+.target-card { background: #eaf5ff; border-color: #cee5f8; }
+.target-card .eyebrow { color: #087fe7; }
+.stepper { display: flex; gap: calc(14 * var(--rpx)); margin-top: calc(24 * var(--rpx)); }
+.stepper button { width: 50%; height: calc(70 * var(--rpx)); background: #087fe7; color: #fff; font-size: calc(40 * var(--rpx)); border-radius: calc(16 * var(--rpx)); }
+.section-value { display: block; font-size: calc(39 * var(--rpx)); font-weight: 650; margin: calc(20 * var(--rpx)) 0 calc(10 * var(--rpx)); }
+.divider { height: calc(1 * var(--rpx)); background: #e7eff5; margin: calc(30 * var(--rpx)) 0; }
+.explanation { display: block; white-space: pre-line; font-size: calc(24 * var(--rpx)); color: #62798b; line-height: 1.85; }
+.spaced { margin-top: calc(30 * var(--rpx)); }
+.water-card { text-align: center; padding-top: calc(42 * var(--rpx)); padding-bottom: calc(44 * var(--rpx)); }
+.tank-scene { position: relative; width: calc(350 * var(--rpx)); margin: calc(46 * var(--rpx)) auto; }
+.tank { position: relative; width: calc(260 * var(--rpx)); height: calc(290 * var(--rpx)); margin: auto; border: calc(7 * var(--rpx)) solid #087fe7; border-top: 0; border-radius: 0 0 calc(32 * var(--rpx)) calc(32 * var(--rpx)); overflow: hidden; background: #f4faff; }
+.water-fill { position: absolute; bottom: 0; width: 100%; height: 36%; background: #6dc6f7; border-radius: 40% 20% 0 0 / 8% 6% 0 0; transition: height .4s; }
+.water-fill.full { height: 93%; background: #36a5f0; }
+.water-shine { position: absolute; left: calc(20 * var(--rpx)); top: calc(18 * var(--rpx)); bottom: calc(22 * var(--rpx)); width: calc(11 * var(--rpx)); background: rgba(255,255,255,.4); border-radius: calc(10 * var(--rpx)); }
+.tank-lines { position: absolute; right: calc(15 * var(--rpx)); top: calc(32 * var(--rpx)); }
+.tank-lines div { width: calc(26 * var(--rpx)); height: calc(3 * var(--rpx)); margin: calc(33 * var(--rpx)) 0; background: rgba(8,127,231,.3); }
+.tank-mark { position: absolute; top: calc(110 * var(--rpx)); width: 100%; left: 0; color: #15324d; font-size: calc(32 * var(--rpx)); font-weight: 650; letter-spacing: calc(4 * var(--rpx)); }
+.overflow { position: absolute; top: calc(26 * var(--rpx)); width: calc(20 * var(--rpx)); color: #36a5f0; font-size: calc(56 * var(--rpx)); line-height: 1.6; word-break: break-all; }
+.overflow.left { left: 0; }.overflow.right { right: 0; }
+.warning-text { color: #c54235; }
+.info-note { padding: calc(10 * var(--rpx)) calc(14 * var(--rpx)); color: #62798b; font-size: calc(24 * var(--rpx)); line-height: 1.7; }
+.flow-card { padding-top: calc(42 * var(--rpx)); }
+.flow-reading { display: flex; align-items: center; gap: calc(36 * var(--rpx)); margin: calc(25 * var(--rpx)) 0; }
+.large-drop { width: calc(53 * var(--rpx)); height: calc(73 * var(--rpx)); margin: calc(12 * var(--rpx)); flex-shrink: 0; }
+.flow-reading .big-number { margin: 0; font-size: calc(83 * var(--rpx)); }
+.flow-rate { display: flex; justify-content: space-between; font-size: calc(27 * var(--rpx)); }
+.flow-note { color: #62798b; background: #f0f6fc; padding: calc(22 * var(--rpx)); border-radius: calc(16 * var(--rpx)); margin-top: calc(30 * var(--rpx)); font-size: calc(24 * var(--rpx)); }
+.settings-intro { display: block; font-size: calc(28 * var(--rpx)); line-height: 1.6; margin-top: calc(20 * var(--rpx)); }
+.field-label { display: block; font-size: calc(24 * var(--rpx)); font-weight: 600; margin: calc(30 * var(--rpx)) 0 calc(14 * var(--rpx)); }
+.field { width: 100%; height: calc(96 * var(--rpx)); border: calc(1 * var(--rpx)) solid #cbdde9; border-radius: calc(18 * var(--rpx)); padding: 0 calc(22 * var(--rpx)); background: #f8fbfe; font-size: calc(28 * var(--rpx)); }
+.form-error { display: block; margin-top: calc(20 * var(--rpx)); color: #c54235; font-size: calc(24 * var(--rpx)); line-height: 1.5; }
+.success-text { color: #147d65; }
+.step { display: flex; gap: calc(20 * var(--rpx)); margin-top: calc(28 * var(--rpx)); font-size: calc(24 * var(--rpx)); line-height: 1.65; color: #62798b; }
+.header-actions { display:flex; align-items:center; gap:calc(14 * var(--rpx)); }
+.add-person-button { width:calc(60 * var(--rpx)); height:calc(60 * var(--rpx)); border-radius:50%; background:#087fe7; color:white; font-size:calc(42 * var(--rpx)); line-height:calc(56 * var(--rpx)); font-weight:400; }
+.account-menu { background:#fff; border:calc(1 * var(--rpx)) solid #dce9f5; border-radius:calc(20 * var(--rpx)); padding:calc(10 * var(--rpx)) calc(22 * var(--rpx)); margin:calc(-28 * var(--rpx)) 0 calc(28 * var(--rpx)); }
+.account-menu button { width:100%; text-align:left; background:transparent; padding:calc(20 * var(--rpx)) calc(10 * var(--rpx)); color:#15324d; font-size:calc(26 * var(--rpx)); }
+.danger { background:#fff0ea; border-color:#f4c6b6; color:#a04434; }
+.hero-money { display:block; font-size:calc(34 * var(--rpx)); font-weight:600; }.hero-small { display:block; font-size:calc(20 * var(--rpx)); color:#bfe1ff; margin-top:calc(8 * var(--rpx)); }
+.summary-grid { display:flex; gap:calc(20 * var(--rpx)); }.summary-tile { background:#fff; border:calc(1 * var(--rpx)) solid #dce9f5; border-radius:calc(22 * var(--rpx)); padding:calc(26 * var(--rpx)) calc(22 * var(--rpx)); width:calc(50% - calc(10 * var(--rpx))); }.summary-tile .eyebrow { font-size:calc(16 * var(--rpx)); letter-spacing:calc(1 * var(--rpx)); }.tile-value { display:block; font-size:calc(46 * var(--rpx)); font-weight:650; margin-top:calc(14 * var(--rpx)); }.tile-value span { font-size:calc(23 * var(--rpx)); color:#8295a4; font-weight:400; }
+.summary-foot { display:flex; justify-content:space-between; color:#8295a4; font-size:calc(20 * var(--rpx)); padding:calc(17 * var(--rpx)) calc(5 * var(--rpx)) calc(30 * var(--rpx)); }
+.points-card { display:flex; flex-wrap:wrap; gap:calc(16 * var(--rpx)); align-items:center; border:calc(1 * var(--rpx)) solid #f2d996; background:#fff7df; padding:calc(26 * var(--rpx)); border-radius:calc(24 * var(--rpx)); margin-bottom:calc(24 * var(--rpx)); }.point-medal { width:calc(58 * var(--rpx)); height:calc(58 * var(--rpx)); border-radius:50%; background:#f6d774; text-align:center; line-height:calc(58 * var(--rpx)); color:#95680c; font-size:calc(40 * var(--rpx)); }.points-copy { flex:1; }.points-copy .row-caption { font-size:calc(18 * var(--rpx)); }.points-value { font-size:calc(52 * var(--rpx)); color:#95680c; font-weight:650; }.points-progress { width:100%; color:#95753c; font-size:calc(20 * var(--rpx)); border-top:calc(1 * var(--rpx)) solid #eddcac; padding-top:calc(14 * var(--rpx)); }
+.login-invite { padding:calc(24 * var(--rpx)) calc(6 * var(--rpx)) calc(34 * var(--rpx)); }.login-invite .muted { margin-top:calc(10 * var(--rpx)); }
+.reuse-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:calc(24 * var(--rpx)); gap:calc(18 * var(--rpx)); }
+.reuse-item { padding:calc(20 * var(--rpx)) calc(12 * var(--rpx)); text-align:center; background:#f4f9fd; border-radius:calc(18 * var(--rpx)); }
+
+.reuse-grid > .reuse-item { width:100%; min-width:0; min-height:calc(200 * var(--rpx)); margin:0; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.reuse-icon { display:block; font-size:calc(40 * var(--rpx)); }.reuse-amount { display:block; font-size:calc(32 * var(--rpx)); font-weight:650; margin:calc(10 * var(--rpx)) 0 calc(6 * var(--rpx)); }.reuse-label { display:block; font-size:calc(19 * var(--rpx)); color:#62798b; }
+.section-heading { display:flex; justify-content:space-between; align-items:center; margin:calc(32 * var(--rpx)) 0 calc(20 * var(--rpx)); }.history-row { background:#fff; border:calc(1 * var(--rpx)) solid #dce9f5; border-radius:calc(18 * var(--rpx)); padding:calc(23 * var(--rpx)); margin-bottom:calc(14 * var(--rpx)); }.history-top { display:flex; justify-content:space-between; font-size:calc(21 * var(--rpx)); font-weight:600; gap:calc(16 * var(--rpx)); }.history-values { display:flex; justify-content:space-between; gap:calc(12 * var(--rpx)); margin-top:calc(18 * var(--rpx)); font-size:calc(20 * var(--rpx)); color:#62798b; }.empty-history { color:#62798b; line-height:1.7; font-size:calc(24 * var(--rpx)); padding:calc(20 * var(--rpx)) 0; }
+.person-list { display:flex; flex-wrap:wrap; gap:calc(16 * var(--rpx)); margin-top:calc(26 * var(--rpx)); }.person-choice { width:calc(50% - calc(8 * var(--rpx))); padding:calc(24 * var(--rpx)) calc(12 * var(--rpx)); background:#edf5fc; color:#15324d; border:calc(2 * var(--rpx)) solid transparent; }.person-choice.selected { border-color:#087fe7; background:#e0f1ff; color:#087fe7; }
+
+
+.shell { color:#173b49; padding-top:calc(26 * var(--rpx)); }
+.masthead { margin-bottom:calc(30 * var(--rpx)); }
+.brand { color:#176e91; font-size:calc(39 * var(--rpx)); letter-spacing:calc(-1.5 * var(--rpx)); }
+.brand-mark { background:linear-gradient(145deg,#23b4bf,#1874b3); border-radius:calc(21 * var(--rpx)); box-shadow:0 calc(8 * var(--rpx)) calc(20 * var(--rpx)) rgba(22,133,161,.16); }
+.connection { font-size:calc(20 * var(--rpx)); padding:calc(13 * var(--rpx)) calc(17 * var(--rpx)); }
+.add-person-button { background:#173b49; box-shadow:0 calc(7 * var(--rpx)) calc(16 * var(--rpx)) rgba(23,59,73,.12); }
+.view-tabs { display:flex; background:#e7efef; padding:calc(8 * var(--rpx)); border-radius:calc(25 * var(--rpx)); margin-bottom:calc(34 * var(--rpx)); }
+.view-tabs button { width:33.333%; color:#647b80; background:transparent; font-size:calc(24 * var(--rpx)); padding:calc(19 * var(--rpx)) calc(5 * var(--rpx)); border-radius:calc(19 * var(--rpx)); transition:background .18s,color .18s; }
+.view-tabs .selected { background:#fff; color:#176e91; box-shadow:0 calc(4 * var(--rpx)) calc(16 * var(--rpx)) rgba(24,76,81,.08); }
+.page-heading { margin-bottom:calc(28 * var(--rpx)); }.page-title { font-size:calc(42 * var(--rpx)); letter-spacing:calc(-1.6 * var(--rpx)); }.eyebrow { color:#6b858a; }
+.collection-hero { position:relative; overflow:hidden; text-align:center; background:linear-gradient(145deg,#163f55,#0e638a 58%,#139cac); border-radius:calc(40 * var(--rpx)); padding:calc(30 * var(--rpx)) calc(34 * var(--rpx)) calc(28 * var(--rpx)); color:white; box-shadow:0 calc(24 * var(--rpx)) calc(60 * var(--rpx)) rgba(18,105,135,.18); margin-bottom:calc(24 * var(--rpx)); }
+.hero-topline { display:flex; align-items:center; justify-content:space-between; position:relative; z-index:2; }.hero-topline .eyebrow { color:#bfe7ed; font-size:calc(18 * var(--rpx)); letter-spacing:calc(2.5 * var(--rpx)); }
+.refresh-button { width:calc(58 * var(--rpx)); height:calc(58 * var(--rpx)); border-radius:50%; font-size:calc(35 * var(--rpx)); font-weight:400; line-height:calc(54 * var(--rpx)); background:rgba(255,255,255,.1); color:#e4ffff; }
+.water-orb { position:relative; display:block; width:calc(224 * var(--rpx)); height:calc(224 * var(--rpx)); border-radius:50%; background:rgba(219,249,255,.06); border:calc(2 * var(--rpx)) solid rgba(217,252,255,.22); margin:calc(8 * var(--rpx)) auto calc(18 * var(--rpx)); overflow:visible; box-shadow:inset 0 0 calc(28 * var(--rpx)) rgba(167,247,254,.07); }
+.orb-halo { position:absolute; inset:calc(-19 * var(--rpx)); border:calc(1 * var(--rpx)) solid rgba(199,245,252,.1); border-radius:50%; }
+.orb-liquid { position:absolute; inset:calc(10 * var(--rpx)); overflow:hidden; border-radius:50%; background:linear-gradient(180deg,rgba(211,255,255,.03),rgba(211,255,255,.15)); }
+.orb-wave { position:absolute; width:calc(410 * var(--rpx)); height:calc(250 * var(--rpx)); border-radius:45%; left:calc(-104 * var(--rpx)); top:calc(102 * var(--rpx)); background:linear-gradient(160deg,#5ae1e0,#2b9ed3); animation:tidal-wave 7s linear infinite; }
+.wave-back { background:rgba(163,239,246,.3); top:calc(83 * var(--rpx)); animation-duration:10s; animation-direction:reverse; }.wave-front { opacity:.85; }
+.orb-drop { position:absolute; top:calc(52 * var(--rpx)); left:calc(91 * var(--rpx)); width:calc(41 * var(--rpx)); height:calc(58 * var(--rpx)); background:linear-gradient(135deg,#fff,#afefff); border-radius:70% 30% 65% 50%; transform:rotate(-38deg); box-shadow:0 calc(8 * var(--rpx)) calc(24 * var(--rpx)) rgba(223,255,255,.2); }
+.is-collecting .orb-drop { animation:drop-bob 2.6s ease-in-out infinite; }.orb-ripple { position:absolute; bottom:calc(47 * var(--rpx)); left:calc(65 * var(--rpx)); width:calc(90 * var(--rpx)); height:calc(22 * var(--rpx)); border:calc(2 * var(--rpx)) solid rgba(235,255,255,.4); border-radius:50%; opacity:.35; }.is-collecting .orb-ripple { animation:water-ripple 2.6s ease-out infinite; }
+.collection-reading { display:flex; align-items:baseline; justify-content:center; gap:calc(14 * var(--rpx)); font-variant-numeric:tabular-nums; }.collection-number { font-size:calc(96 * var(--rpx)); font-weight:600; line-height:1.12; letter-spacing:calc(-4 * var(--rpx)); }.collection-unit { color:#bce7ed; font-size:calc(26 * var(--rpx)); }
+.collection-status { display:flex; align-items:center; justify-content:center; gap:calc(14 * var(--rpx)); font-size:calc(23 * var(--rpx)); color:#d0f1f3; margin:calc(22 * var(--rpx)) 0 calc(28 * var(--rpx)); }.collection-status .green { background:#84ead5; box-shadow:0 0 0 calc(6 * var(--rpx)) rgba(132,234,213,.08); }
+.collection-meta { display:flex; justify-content:space-between; border-top:calc(1 * var(--rpx)) solid rgba(217,253,255,.17); padding-top:calc(24 * var(--rpx)); font-size:calc(18 * var(--rpx)); color:#bce0e9; }
+.collection-explainer { padding:calc(24 * var(--rpx)) 0 0; font-size:calc(22 * var(--rpx)); line-height:1.7; color:#d0edf4; text-align:left; animation:soft-entry .2s ease-out; }
+.is-offline .orb-wave,.is-offline .orb-drop,.is-offline .orb-ripple { animation-play-state:paused; }.is-offline .orb-liquid { opacity:.4; }
+.live-grid { margin-bottom:calc(28 * var(--rpx)); }.summary-tile { text-align:left; border-color:#e0eaea; border-radius:calc(27 * var(--rpx)); box-shadow:0 calc(8 * var(--rpx)) calc(24 * var(--rpx)) rgba(23,65,75,.025); }.tile-value { font-size:calc(48 * var(--rpx)); letter-spacing:calc(-1.6 * var(--rpx)); font-variant-numeric:tabular-nums; }.tile-caption { display:block; font-size:calc(19 * var(--rpx)); color:#809394; margin-top:calc(9 * var(--rpx)); font-weight:400; }.live-grid .eyebrow { font-size:calc(16 * var(--rpx)); letter-spacing:calc(.7 * var(--rpx)); }
+.saved-impact { display:flex; align-items:center; justify-content:space-between; gap:calc(22 * var(--rpx)); padding:calc(16 * var(--rpx)) calc(5 * var(--rpx)) 0; }.saved-impact .eyebrow { font-size:calc(16 * var(--rpx)); letter-spacing:calc(1 * var(--rpx)); }.saved-litres { display:block; font-size:calc(43 * var(--rpx)); font-weight:600; letter-spacing:calc(-1 * var(--rpx)); margin:calc(14 * var(--rpx)) 0 calc(4 * var(--rpx)); }.saved-litres span { font-size:calc(24 * var(--rpx)); color:#82979a; }.saved-impact .muted { font-size:calc(19 * var(--rpx)); }.saved-money { text-align:right; flex-shrink:0; }.saved-money .hero-money { color:#197f76; font-size:calc(30 * var(--rpx)); }.saved-money .row-caption { font-size:calc(17 * var(--rpx)); }.saved-money .text-button { text-align:right; font-size:calc(21 * var(--rpx)); margin-top:calc(6 * var(--rpx)); }.summary-foot { font-size:calc(19 * var(--rpx)); border-bottom:calc(1 * var(--rpx)) solid #e0eaea; margin-bottom:calc(26 * var(--rpx)); padding-bottom:calc(24 * var(--rpx)); }
+.card,.route-card { border-color:#e0eaea; border-radius:calc(30 * var(--rpx)); box-shadow:0 calc(8 * var(--rpx)) calc(22 * var(--rpx)) rgba(23,65,75,.025); }.primary { background:linear-gradient(110deg,#137d9c,#12949d); box-shadow:0 calc(8 * var(--rpx)) calc(20 * var(--rpx)) rgba(17,136,151,.1); }.text-button { color:#167d98; }
+.sensor-row { border-color:#e0eaea; }.sensor-icon { background:#ebf7f7; color:#188f9e; }.route-card { margin-top:calc(24 * var(--rpx)); }.route-dot { background:#159aad; box-shadow:0 0 0 calc(8 * var(--rpx)) #e4f5f5; }
+.points-card { background:linear-gradient(120deg,#fff9e6,#f9f3dd); border-color:#e8dbaf; }.progress-track { width:100%; height:calc(10 * var(--rpx)); border-radius:calc(20 * var(--rpx)); background:rgba(157,133,73,.13); overflow:hidden; margin:calc(4 * var(--rpx)) 0 calc(18 * var(--rpx)); }.progress-fill { height:100%; border-radius:calc(20 * var(--rpx)); background:linear-gradient(90deg,#d4ad43,#e9cd76); transition:width .7s cubic-bezier(.2,.8,.2,1); }
+.reuse-item { background:#f2f7f5; border:calc(2 * var(--rpx)) solid transparent; color:#173b49; transition:background .2s,border-color .2s; }.reuse-item.selected { border-color:#54b2b5; background:#e6f4f0; }.reuse-detail { display:block; font-size:calc(20 * var(--rpx)); line-height:1.5; color:#4d7774; margin-top:calc(14 * var(--rpx)); font-weight:400; }.reuse-amount { font-variant-numeric:tabular-nums; }.login-invite { padding:calc(2 * var(--rpx)) calc(6 * var(--rpx)) calc(28 * var(--rpx)); }
+.motion-setting { display:flex; align-items:center; justify-content:space-between; padding:calc(25 * var(--rpx)) calc(10 * var(--rpx)); gap:calc(20 * var(--rpx)); }.motion-setting .row-title { font-size:calc(25 * var(--rpx)); }.motion-toggle { width:calc(95 * var(--rpx)); border-radius:calc(30 * var(--rpx)); padding:calc(16 * var(--rpx)); background:#e0eaea; color:#647b80; font-size:calc(22 * var(--rpx)); }.motion-toggle.enabled { background:#d9efe7; color:#177a67; }.notice { animation:soft-entry .22s ease-out; }.notice-title { font-size:calc(26 * var(--rpx)); }
+.tap-feedback { transform:scale(.975); opacity:.85; }button { transition:transform .15s ease,opacity .15s ease,background .2s ease; }button[disabled] { transform:none; }
+.collection-hero,.summary-grid,.card,.sensor-row,.points-card,.account-menu,.saved-impact { animation:soft-entry .32s cubic-bezier(.2,.8,.2,1) both; }.summary-grid { animation-delay:.035s; }.saved-impact { animation-delay:.065s; }
+.water-fill { transition:height .6s ease,background .3s ease; }.is-live .status-dot { animation:status-breathe 3s ease-in-out infinite; }
+@keyframes soft-entry { from { opacity:0; transform:translateY(calc(14 * var(--rpx))); } to { opacity:1; transform:translateY(0); } }
+@keyframes tidal-wave { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@keyframes drop-bob { 0%,100% { transform:translateY(0) rotate(-38deg); } 50% { transform:translateY(calc(8 * var(--rpx))) rotate(-38deg); } }
+@keyframes water-ripple { 0% { transform:scale(.55); opacity:.5; } 100% { transform:scale(1.4); opacity:0; } }
+@keyframes status-breathe { 0%,100% { opacity:1; } 50% { opacity:.5; } }
+.reduce-motion .orb-wave,.reduce-motion .orb-drop,.reduce-motion .orb-ripple,.reduce-motion .status-dot,.reduce-motion .collection-hero,.reduce-motion .summary-grid,.reduce-motion .card,.reduce-motion .sensor-row,.reduce-motion .points-card,.reduce-motion .account-menu,.reduce-motion .saved-impact,.reduce-motion .notice,.reduce-motion .collection-explainer { animation:none; }
+.reduce-motion button,.reduce-motion .progress-fill,.reduce-motion .water-fill { transition:none; }
+@media (prefers-reduced-motion: reduce) { .orb-wave,.orb-drop,.orb-ripple,.status-dot,.collection-hero,.summary-grid,.card,.sensor-row,.points-card,.account-menu,.saved-impact,.notice,.collection-explainer { animation:none; }button,.progress-fill,.water-fill { transition:none; } }
+
+.demo-stepper button { width:33.333%; font-size:calc(26 * var(--rpx)); padding:calc(16 * var(--rpx)) calc(4 * var(--rpx)); }
+
+/* Browser adaptation only. The source WXSS cascade remains intact above this. */
+html,body{height:100%;width:100%;overflow:hidden;background:#f4f7f6;margin:0}
+.phone{--rpx:calc(100vw / 750);width:100%;max-width:none;height:100%;min-height:0;margin:0;border-radius:0;box-shadow:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.phone::-webkit-scrollbar{display:none}
+.wx-nav{padding:12px 20px 8px;background:#f0f6fc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.shell{padding-bottom:calc(54 * var(--rpx))}
+button:not(:disabled):active{transform:scale(.975);opacity:.85}
+button:focus-visible,input:focus-visible,.phone:focus-visible{outline:2px solid #087fe7;outline-offset:2px}
+.toast{bottom:12px;max-width:calc(100% - 24px);width:max-content;padding:12px 16px;font-size:13px;line-height:1.5;pointer-events:none;box-shadow:0 5px 20px #15324d25}
+.phone-modal{width:calc(100% - 36px);max-height:calc(100% - 36px);margin:auto;padding:24px;border:1px solid #dce9f5;border-radius:20px;background:white;color:#15324d;font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 20px 50px #15324d25}
+.phone-modal::backdrop{background:#15324d70}.phone-modal h2{margin:0 0 12px;font-size:19px;line-height:1.3}.phone-modal p{margin:0 0 24px;color:#62798b}.modal-actions{display:flex;gap:12px}.modal-actions button{flex:1;padding:12px 8px;border-radius:12px;font-size:14px;background:#edf5fc;color:#15324d}.modal-actions button:last-child{background:#087fe7;color:white}
+.reduce-motion button:active{transform:none}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+</style></head><body><main class="phone"><div class="wx-nav"><span>Tic Tic</span><span class="wx-capsule">••• ⊙</span></div><div id="app"></div></main><script>
+const modules = {}, cache = {};
+function require(path) { const name = path.split('/').pop(); if (!cache[name]) { cache[name]={exports:{}}; modules[name](cache[name],cache[name].exports,require); } return cache[name].exports; }
+let page, pendingToast, lastView;
+const memoryStorage = {};
+// The actual state, conditions, wording and event handlers remain source-owned.
+function preserveInput(patch,data){
+  const input=document.activeElement;
+  const fields={'person-name':'authName','person-password':'authPassword','water-price':'priceInput','currency':'currencyInput'};
+  const field=fields[input?.id];
+  // Updating a typed field must not destroy that DOM node mid-keystroke or IME
+  // composition. Keep its focus/selection and update only its value and error.
+  if(!field || !(field in patch) || Object.keys(patch).some(key=>![field,'authError','tariffError'].includes(key)))return false;
+  const start=input.selectionStart,end=input.selectionEnd;
+  if(input.value!==data[field]){input.value=data[field];try{input.setSelectionRange(start,end)}catch(_){}}
+  document.querySelectorAll('.form-error').forEach(error=>error.remove());
+  return true;
+}
+function enhanceElement(element,node){
+  if(element.tagName==='BUTTON') element.type='button';
+  if(element.tagName==='INPUT'){
+    if(node.getAttribute('type')==='digit'){element.type='text';element.inputMode='decimal';}
+    if(element.id==='person-password')element.autocomplete='off';
+  }
+  const handler=node.getAttribute('bindtap');
+  if(handler==='toggleAccountMenu')element.setAttribute('aria-expanded',String(page.data.accountMenu));
+  if(handler==='toggleCollectionDetails')element.setAttribute('aria-expanded',String(page.data.showCollectionDetails));
+  if(handler==='selectReuse')element.setAttribute('aria-expanded',String(page.data.selectedReuse===Number(element.dataset.index)));
+  if(handler==='selectPerson')element.setAttribute('aria-pressed',String(page.data.authPerson===Number(element.dataset.id)));
+  if(handler==='toggleMotion'){element.setAttribute('aria-label','Gentle animations');element.setAttribute('aria-pressed',String(!page.data.reducedMotion));}
+  if(element.classList.contains('view-tabs'))element.setAttribute('aria-label','Main app views');
+  if(element.classList.contains('form-error'))element.setAttribute('role','alert');
+}
+function showPhoneModal({title,content,success}){
+  const origin=document.activeElement,dialog=document.createElement('dialog');dialog.className='phone-modal';
+  const heading=document.createElement('h2');heading.id='phone-modal-title';heading.textContent=title;
+  const copy=document.createElement('p');copy.id='phone-modal-copy';copy.textContent=content;
+  dialog.setAttribute('aria-labelledby',heading.id);dialog.setAttribute('aria-describedby',copy.id);
+  const actions=document.createElement('div');actions.className='modal-actions';
+  let finished=false;
+  const finish=confirm=>{if(finished)return;finished=true;dialog.close();dialog.remove();success({confirm,cancel:!confirm});if(origin?.isConnected)origin.focus({preventScroll:true});else document.querySelector('.view-tabs button')?.focus({preventScroll:true});};
+  for(const [label,confirm] of [['Cancel',false],['Confirm',true]]){const button=document.createElement('button');button.type='button';button.textContent=label;button.addEventListener('click',()=>finish(confirm));actions.appendChild(button);}
+  dialog.append(heading,copy,actions);document.body.appendChild(dialog);
+  dialog.addEventListener('keydown',event=>{if(event.key==='Tab'){const first=actions.firstChild,last=actions.lastChild;if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
+  dialog.addEventListener('cancel',event=>{event.preventDefault();finish(false)});dialog.showModal();actions.firstChild.focus();
+}
+function setupViewport(){
+  const phone=document.querySelector('.phone');phone.tabIndex=0;phone.setAttribute('aria-label','Scrollable Tic Tic mini-program');
+  // Use the unscaled iframe layout width, never getBoundingClientRect() on a scaled parent.
+  const size=()=>phone.style.setProperty('--rpx',`${document.documentElement.clientWidth/750}px`);
+  new ResizeObserver(size).observe(document.documentElement);size();
+  let pullY=null;
+  phone.addEventListener('touchstart',event=>{pullY=phone.scrollTop===0?event.touches[0].clientY:null;},{passive:true});
+  phone.addEventListener('touchend',event=>{if(pullY!==null&&event.changedTouches[0].clientY-pullY>72)page.onPullDownRefresh();pullY=null;},{passive:true});
+  phone.addEventListener('keydown',event=>{if(event.altKey&&event.key.toLowerCase()==='r'){event.preventDefault();page.onPullDownRefresh();}});
+}
+
+const wx = {
+ getStorageSync(key){ try { const value=localStorage.getItem("tictic.phone-demo."+key); return value ? JSON.parse(value) : memoryStorage[key]; } catch (_) { return memoryStorage[key]; } },
+ setStorageSync(key,value){ memoryStorage[key]=JSON.parse(JSON.stringify(value)); try { localStorage.setItem("tictic.phone-demo."+key,JSON.stringify(value)); } catch (_) {} },
+ stopPullDownRefresh(){},
+ showModal: showPhoneModal,
+ showToast({title}){document.querySelector('.toast')?.remove();const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');toast.textContent=title;document.body.appendChild(toast);clearTimeout(pendingToast);pendingToast=setTimeout(()=>toast.remove(),3500)}
+};
+function Page(definition){page=definition;page.data=JSON.parse(JSON.stringify(page.data));page.setData=function(patch){Object.assign(this.data,patch);if(!preserveInput(patch,this.data))render()};}
+function value(expression,scope=page.data){try{return Function('data','with(data){return ('+expression+')}')(scope)}catch(e){throw new Error(expression+': '+e.message)}}
+function interpolate(text,scope){return text.replace(/{{([\s\S]*?)}}/g,(_,expression)=>String(value(expression,scope)??''))}
+function render(){
+ if(!page)return;
+ const focus=document.activeElement,focusId=focus?.id,focusKey=focus?.dataset?.focusKey,start=focus?.selectionStart,end=focus?.selectionEnd;
+ const changed=lastView!==page.data.view; lastView=page.data.view;
+ const source=document.createElement('template');source.innerHTML=WXML;
+ function children(parent,target,scope=page.data){let branch=false,matched=false;for(const node of parent.childNodes){
+  if(node.nodeType===3){target.appendChild(document.createTextNode(interpolate(node.textContent,scope)));continue}
+  if(node.nodeType!==1)continue;
+  if(node.hasAttribute('wx:for')){const list=value(node.getAttribute('wx:for').slice(2,-2),scope);list.forEach((item,index)=>{const copy=node.cloneNode(true);copy.removeAttribute('wx:for');const holder=document.createDocumentFragment();holder.appendChild(copy);children(holder,target,{...scope,item,index})});continue}
+  let include=true;
+  if(node.hasAttribute('wx:if')){branch=true;matched=!!value(node.getAttribute('wx:if').slice(2,-2),scope);include=matched}
+  else if(node.hasAttribute('wx:elif')){include=branch&&!matched&&!!value(node.getAttribute('wx:elif').slice(2,-2),scope);matched=matched||include}
+  else if(node.hasAttribute('wx:else')){include=branch&&!matched;matched=true}
+  else{branch=false;matched=false}
+  if(!include)continue;
+  const tag=node.tagName.toLowerCase();
+  if(tag==='block'){children(node,target,scope);continue}
+  const element=document.createElement(tag==='view'?'div':tag==='text'?'span':tag);
+  for(const attr of node.attributes){if(attr.name.startsWith('wx:')||attr.name.startsWith('bind'))continue;const v=interpolate(attr.value,scope);if(attr.name==='disabled'){element.disabled=v==='true';continue}if(attr.name==='password'){element.type=v==='true'?'password':'text';continue}if(attr.name==='loading')continue;element.setAttribute(attr.name,v)}
+  if(node.hasAttribute('bindtap')) { element.dataset.handler=node.getAttribute('bindtap'); element.dataset.focusKey=node.getAttribute('bindtap')+JSON.stringify({...element.dataset}); }
+  if(node.hasAttribute('bindtap'))element.addEventListener('click',()=>page[node.getAttribute('bindtap')]({currentTarget:{dataset:{...element.dataset}}}));
+  if(node.hasAttribute('bindinput'))element.addEventListener('input',()=>page[node.getAttribute('bindinput')]({detail:{value:element.value}}));
+  children(node,element,scope); enhanceElement(element,node); target.appendChild(element);
+ }}
+ const output=document.createDocumentFragment();children(source.content,output);document.getElementById('app').replaceChildren(output);
+ if(!changed && focusKey){Array.from(document.querySelectorAll('[data-focus-key]')).find(n=>n.dataset.focusKey===focusKey)?.focus({preventScroll:true})}
+ if(changed){document.querySelector('.phone').scrollTop=0;}
+ if(focusId){const next=document.getElementById(focusId);if(next){next.focus({preventScroll:true});try{next.setSelectionRange(start,end)}catch(_){}}}
+}
+modules.local = function(module,exports,require) {
+// Local, button-driven demo state. No network, sensor polling, or AI.
+const STORAGE_KEY = 'tictic.basic-export.v1';
+
+function createInitialState() {
+  const makePerson = (id, name, count, temperature) => ({
+    id, name, password: 'demo1234',
+    sessions: Array.from({ length: count }, (_, i) => ({
+      id: count - i, endedAt: Date.UTC(2026, 9, 5 - i, 12),
+      collectedLitres: 10, showerLitres: 40, averageC: temperature, durationSeconds: 420
+    }))
+  });
+  return {
+    version: 1, people: [makePerson(0, 'Alex', 14, 39), makePerson(1, 'Blair', 6, 37.5)],
+    price: null, currency: 'CNY', reducedMotion: false,
+    targetHalfDegrees: 76, temperatureC: 36.8, full: false,
+    automatic: true, route: 'bucket', collectedLitres: 10
+  };
+}
+
+function isValidState(s) {
+  const finite = (x, min, max) => typeof x === 'number' && Number.isFinite(x) && x >= min && x <= max;
+  return !!s && s.version === 1 && Array.isArray(s.people) && s.people.length <= 4 &&
+    s.people.every(p => Number.isInteger(p.id) && p.id >= 0 && p.id <= 3 &&
+      typeof p.name === 'string' && /^[A-Za-z0-9 ._-]{1,16}$/.test(p.name) &&
+      typeof p.password === 'string' && /^[\x20-\x7E]{8,64}$/.test(p.password) &&
+      Array.isArray(p.sessions) && p.sessions.every(r =>
+        Number.isInteger(r.id) && r.id > 0 && finite(r.endedAt, 0, 8640000000000000) &&
+        finite(r.collectedLitres, 0, 100000) && finite(r.showerLitres, 0, 100000) &&
+        finite(r.averageC, 0, 60) && finite(r.durationSeconds, 1, 86400))) &&
+    new Set(s.people.map(p => p.id)).size === s.people.length &&
+    new Set(s.people.map(p => p.name.toLowerCase())).size === s.people.length &&
+    (s.price === null || finite(s.price, 0, 100000)) && /^[A-Z]{3}$/.test(s.currency) &&
+    typeof s.reducedMotion === 'boolean' && Number.isInteger(s.targetHalfDegrees) &&
+    finite(s.targetHalfDegrees, 40, 100) && finite(s.temperatureC, 0, 60) &&
+    typeof s.full === 'boolean' && typeof s.automatic === 'boolean' &&
+    ['bucket', 'shower'].includes(s.route) && finite(s.collectedLitres, 0, 100000);
+}
+
+function applyRoute(state) {
+  if (state.full) state.route = 'shower';
+  else if (state.automatic) state.route = state.temperatureC > state.targetHalfDegrees / 2 ? 'shower' : 'bucket';
+}
+
+function addPerson(state, name, password) {
+  name = String(name).trim();
+  if (!/^[A-Za-z0-9](?:[A-Za-z0-9 ._-]{0,14}[A-Za-z0-9._-])?$/.test(name))
+    throw new Error('Use a name of 1–16 letters, numbers, spaces, dots, underscores or hyphens.');
+  if (!/^[\x20-\x7E]{8,64}$/.test(password)) throw new Error('Use an 8–64 character password.');
+  if (state.people.length >= 4) throw new Error('A maximum of four people can be added.');
+  if (state.people.some(p => p.name.toLowerCase() === name.toLowerCase())) throw new Error('That name already exists.');
+  const id = [0, 1, 2, 3].find(n => !state.people.some(p => p.id === n));
+  state.people.push({ id, name, password, sessions: [] });
+  return id;
+}
+
+function recordShower(state, personId, now = Date.now()) {
+  const person = state.people.find(p => p.id === personId);
+  if (!person) throw new Error('Log in to record a sample shower under your own name.');
+  const id = person.sessions.reduce((n, r) => Math.max(n, r.id), 0) + 1;
+  person.sessions.unshift({ id, endedAt: now, collectedLitres: state.collectedLitres,
+    showerLitres: 40, averageC: state.temperatureC, durationSeconds: 420 });
+  state.collectedLitres = 0;
+}
+
+function saveTariff(state, value, currency) {
+  currency = String(currency).trim().toUpperCase();
+  const price = String(value).trim() === '' ? null : Number(value);
+  if (!/^[A-Z]{3}$/.test(currency) || (price !== null && (!Number.isFinite(price) || price < 0 || price > 100000)))
+    throw new Error('Enter a non-negative price and a three-letter currency, such as CNY.');
+  state.price = price; state.currency = currency;
+}
+
+function present(state, accountId) {
+  applyRoute(state);
+  const person = state.people.find(p => p.id === accountId);
+  const records = person ? person.sessions : state.people.reduce((all, p) => all.concat(p.sessions), []);
+  const sum = key => records.reduce((n, r) => n + r[key], 0);
+  const collected = sum('collectedLitres'), seconds = sum('durationSeconds');
+  const average = seconds ? records.reduce((n, r) => n + r.averageC * r.durationSeconds, 0) / seconds : null;
+  return {
+    profiles: state.people.map(p => ({ id: p.id, name: p.name })), canAddPerson: state.people.length < 4,
+    loggedIn: !!person, accountName: person ? person.name : '',
+    summaryTitle: person ? person.name + '’s water story' : 'Every drop, together.',
+    summaryScope: person ? 'YOUR LOCAL SHOWER RECORD' : 'HOUSEHOLD OVERVIEW',
+    collectedTotal: collected.toFixed(1), averageTemperature: average === null ? '—' : average.toFixed(1),
+    totalShowers: records.length, measuredShowers: records.length,
+    savings: state.price === null ? '—' : (collected / 1000 * state.price).toFixed(2),
+    currency: state.currency, priceConfigured: state.price !== null,
+    points: person ? Math.floor(collected / 10) : 0,
+    pointProgress: (collected % 10).toFixed(1), pointPercent: collected % 10 * 10,
+    reducedMotion: state.reducedMotion, temperature: state.temperatureC.toFixed(1),
+    target: (state.targetHalfDegrees / 2).toFixed(1), canDown: state.targetHalfDegrees > 40,
+    canUp: state.targetHalfDegrees < 100, canCool: state.temperatureC > 0, canWarm: state.temperatureC < 60,
+    litres: state.collectedLitres.toFixed(2), water: state.full ? 'full' : 'not_full',
+    waterShort: state.full ? 'Full' : 'Not full', waterTitle: state.full ? 'Bucket full' : 'Not filled yet',
+    waterNote: state.full ? 'Sample full state: the displayed route switches to the shower.' : 'Sample low state: tap below to change it.',
+    automatic: state.automatic, route: state.route === 'bucket' ? 'Bucket 1–3' : 'Shower 1–2',
+    controlMode: state.full ? 'Full bucket' : state.automatic ? 'Automatic demo' : 'Manual demo',
+    canValve: !state.full, canAuto: !state.automatic,
+    valveLabel: state.full ? 'Bucket full · shower stays open' : state.route === 'bucket' ? 'Open shower valve' : 'Close shower valve',
+    bucketLabel: 'Sample collection · tap buttons to change',
+    collecting: state.route === 'bucket' && !state.full,
+    reuseExamples: [
+      { icon: '🌱', amount: Math.floor(collected / 2), label: '2 L watering cans' },
+      { icon: '🪣', amount: Math.floor(collected / 5), label: '5 L cleaning buckets' },
+      { icon: '🐾', amount: Math.floor(collected / 0.5), label: '500 mL bowl volumes' },
+      { icon: '🪥', amount: Math.floor(collected / 0.25), label: '250 mL cup volumes' }
+    ],
+    sessions: person ? person.sessions.slice(0, 32).map(r => ({
+      id: r.id, label: new Date(r.endedAt).toLocaleString(),
+      duration: Math.floor(r.durationSeconds / 60) + 'm ' + r.durationSeconds % 60 + 's',
+      collectedText: r.collectedLitres.toFixed(1), temperatureText: r.averageC.toFixed(1)
+    })) : []
+  };
+}
+
+module.exports = { STORAGE_KEY, createInitialState, isValidState, addPerson, recordShower, saveTariff, present };
+
+};
+const WXML="<view class=\"shell {{reducedMotion || motionPaused ? 'reduce-motion' : ''}}\">\n  <view class=\"masthead\">\n    <view class=\"brand\"><view class=\"brand-mark\"><view class=\"brand-drop\"></view></view><text>Tic Tic</text></view>\n    <view class=\"header-actions\"><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"connection \" data-view=\"settings\" bindtap=\"navigate\"><view class=\"status-dot\"></view>Local demo</button><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"add-person-button\" bindtap=\"toggleAccountMenu\"  aria-label=\"Add a person or log in\">+</button></view>\n  </view>\n  <view wx:if=\"{{accountMenu}}\" class=\"account-menu\">\n    <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" bindtap=\"addPerson\" disabled=\"{{!canAddPerson}}\">Add a person · {{profiles.length}}/4</button>\n    <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" wx:if=\"{{!loggedIn}}\" bindtap=\"showLogin\">Log into your account</button>\n    <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" wx:else=\"\" bindtap=\"logoutAccount\">Log out of {{accountName}}</button>\n  </view>\n  <view class=\"view-tabs\"><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"{{view === 'home' ? 'selected' : ''}}\" data-view=\"home\" bindtap=\"navigate\">Overview</button><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"{{view === 'device' || view === 'flow' || view === 'water' || view === 'temperature' ? 'selected' : ''}}\" data-view=\"device\" bindtap=\"navigate\">Controls</button><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"{{view === 'settings' ? 'selected' : ''}}\" data-view=\"settings\" bindtap=\"navigate\">Settings</button></view>\n  <view class=\"page-heading\">\n    <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" wx:if=\"{{view !== 'home'}}\" class=\"back\" data-view=\"home\" bindtap=\"navigate\" aria-label=\"Back to home\">‹</button>\n    <view><text class=\"eyebrow\">{{view === 'home' ? summaryScope : 'TIC TIC / BUTTON DEMO'}}</text><text class=\"page-title\">{{view === 'home' ? summaryTitle : pageTitle}}</text></view>\n  </view>\n\n  <block wx:if=\"{{view === 'home'}}\">\n    <view class=\"collection-hero {{collecting ? 'is-collecting' : ''}} \">\n      <view class=\"hero-topline\"><text class=\"eyebrow\">SAMPLE BUCKET COLLECTION</text><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"refresh-button\" bindtap=\"refreshLocal\" aria-label=\"Refresh local data\">↻</button></view>\n      <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"water-orb\" bindtap=\"toggleCollectionDetails\" aria-label=\"About the sample bucket counter\"><view class=\"orb-halo\"></view><view class=\"orb-liquid\"><view class=\"orb-wave wave-back\"></view><view class=\"orb-wave wave-front\"></view></view><view class=\"orb-drop\"></view><view class=\"orb-ripple\"></view></button>\n      <view class=\"collection-reading\"><text class=\"collection-number\">{{litres}}</text><text class=\"collection-unit\">litres</text></view>\n      <view class=\"collection-status\"><view class=\"status-dot green\"></view><text>{{bucketLabel}}</text></view>\n      <view class=\"collection-meta\"><text>Current sample shower</text><text>Button-driven values</text></view>\n      <view wx:if=\"{{showCollectionDetails}}\" class=\"collection-explainer\">This is a local sample counter. Open Collection to add or subtract litres, then record the sample under your logged-in account. The animation is decorative.</view>\n    </view>\n    <view class=\"summary-grid live-grid\"><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"summary-tile\" data-view=\"temperature\" bindtap=\"navigate\"><text class=\"eyebrow\">SAMPLE TEMPERATURE ↗</text><text class=\"tile-value\">{{temperature}} <text>°C</text></text><text class=\"tile-caption\">Tap to change</text></button><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"summary-tile\" data-view=\"flow\" bindtap=\"navigate\"><text class=\"eyebrow\">SAMPLE COLLECTION ↗</text><text class=\"tile-value\">{{litres}} <text>L</text></text><text class=\"tile-caption\">Tap to add sample litres</text></button></view>\n    <view class=\"saved-impact\"><view><text class=\"eyebrow\">{{loggedIn ? 'YOUR RECORDED COLLECTION' : 'HOUSEHOLD RECORDED COLLECTION'}}</text><text class=\"saved-litres\">{{collectedTotal}} <text>L</text></text><text class=\"muted\">{{averageTemperature}} °C average across saved showers</text></view><view class=\"saved-money\"><text class=\"hero-money\">{{currency}} {{savings}}</text><text class=\"row-caption\">Potential savings if reused</text><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"text-button\" data-view=\"tariff\" bindtap=\"navigate\">{{priceConfigured ? 'Edit tariff' : 'Set water price'}} ↗</button></view></view>\n    <view class=\"summary-foot\"><text>{{totalShowers}} completed showers</text><text>{{measuredShowers}} with measured water</text></view>\n    <view wx:if=\"{{loggedIn}}\" class=\"points-card\"><view class=\"point-medal\">✦</view><view class=\"points-copy\"><text class=\"row-title\">Your points</text><text class=\"row-caption\">Only yours. 1 point per 10 L collected.</text></view><text class=\"points-value\">{{points}}</text><view class=\"points-progress\"><view class=\"progress-track\"><view class=\"progress-fill\" style=\"width: {{pointPercent}}%\"></view></view>{{pointProgress}} / 10 L toward your next point</view></view>\n    <view wx:else=\"\" class=\"login-invite\"><view><text class=\"row-title\">A story for every person</text><text class=\"muted\">Log in for your own points and sample shower records.</text></view><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"text-button\" bindtap=\"showLogin\" >Log in →</button></view>\n    <view class=\"card\"><view class=\"card-top\"><text class=\"row-title\">What those litres could do</text></view><view class=\"reuse-grid\"><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" wx:for=\"{{reuseExamples}}\" wx:key=\"label\" class=\"reuse-item {{selectedReuse === index ? 'selected' : ''}}\" data-index=\"{{index}}\" bindtap=\"selectReuse\"><text class=\"reuse-icon\">{{item.icon}}</text><text class=\"reuse-amount\">{{item.amount}}</text><text class=\"reuse-label\">{{item.label}}</text><text wx:if=\"{{selectedReuse === index}}\" class=\"reuse-detail\">Equivalent volume from {{collectedTotal}} L of saved collection.</text></button></view><text class=\"fine-print\">Illustrative volume comparisons. Collected water is not assumed safe for drinking, pets or brushing teeth; these icons do not recommend those uses.</text></view>\n    <view wx:if=\"{{loggedIn}}\" class=\"history-section\"><view class=\"section-heading\"><text class=\"row-title\">Your shower history</text><text class=\"row-caption\">Latest 32 sessions</text></view><view wx:if=\"{{sessions.length === 0}}\" class=\"empty-history\">Open Collection and tap Record sample shower to add your first local record.</view><view wx:for=\"{{sessions}}\" wx:key=\"id\" class=\"history-row\"><view class=\"history-top\"><text>{{item.label}}</text><text>{{item.duration}}</text></view><view class=\"history-values\"><text>{{item.collectedText}} L collected</text><text>{{item.temperatureText}} °C</text></view></view></view>\n    <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"primary spaced\" data-view=\"device\" bindtap=\"navigate\">Open button controls →</button>\n    <view class=\"footer\"><view class=\"status-dot green\"></view><text>Saved locally on this device</text></view>\n  </block>\n\n  <block wx:elif=\"{{view === 'people'}}\">\n    <view class=\"card\"><view class=\"card-top\"><text class=\"row-title\">{{authMode === 'profiles' ? 'Add a household member' : 'Choose your name'}}</text><text class=\"mode-badge\">{{profiles.length}} / 4</text></view><view wx:if=\"{{authMode === 'login'}}\" class=\"person-list\"><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" wx:for=\"{{profiles}}\" wx:key=\"id\" data-id=\"{{item.id}}\" bindtap=\"selectPerson\" class=\"person-choice {{authPerson === item.id ? 'selected' : ''}}\">{{item.name}}</button><text wx:if=\"{{profiles.length === 0}}\" class=\"muted\">No people added yet.</text></view><block wx:else=\"\"><label class=\"field-label\" for=\"person-name\">Your name</label><input id=\"person-name\" class=\"field\" value=\"{{authName}}\" bindinput=\"editName\" maxlength=\"16\" placeholder=\"Name for your local account\"/><text class=\"fine-print\">Up to 16 English letters, numbers or spaces.</text></block><label class=\"field-label\" for=\"person-password\">{{authMode === 'profiles' ? 'Create a password' : 'Your password'}}</label><input id=\"person-password\" class=\"field\" value=\"{{authPassword}}\" bindinput=\"editPassword\" maxlength=\"64\" password=\"{{true}}\" placeholder=\"At least 8 characters\"/><text wx:if=\"{{authError}}\" class=\"form-error\">{{authError}}</text><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"primary spaced\" bindtap=\"submitAccount\" disabled=\"{{authMode === 'profiles' && !canAddPerson}}\">{{authMode === 'profiles' ? 'Add local person' : 'Log in'}}</button><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" wx:if=\"{{authMode === 'login'}}\" class=\"text-button centered\" bindtap=\"addPerson\" disabled=\"{{!canAddPerson}}\">Add a new person</button><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" wx:else=\"\" class=\"text-button centered\" bindtap=\"showLogin\">Already added? Log in</button></view><view class=\"info-note\">These are local demo accounts. Alex and Blair use demo1234. Use sample passwords only; this export is an interface demonstration.</view>\n  </block>\n  <block wx:elif=\"{{view === 'tariff'}}\"><view class=\"card\"><text class=\"row-title\">Your water tariff</text><text class=\"muted\">Use the per-cubic-metre rate on your water bill. Estimates count collected water only, assuming it replaces water you would otherwise use.</text><label class=\"field-label\" for=\"water-price\">Price per m³ (1,000 litres)</label><input id=\"water-price\" class=\"field\" type=\"digit\" value=\"{{priceInput}}\" bindinput=\"editPrice\" placeholder=\"For example, 5.00\"/><label class=\"field-label\" for=\"currency\">Currency code</label><input id=\"currency\" class=\"field\" value=\"{{currencyInput}}\" bindinput=\"editCurrency\" maxlength=\"3\" placeholder=\"CNY\"/><text wx:if=\"{{tariffError}}\" class=\"form-error\">{{tariffError}}</text><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"primary spaced\" bindtap=\"saveTariff\">Save water price</button><text class=\"fine-print\">Saved on this phone. Excludes energy, fixed fees and unmeasured water.</text></view></block>\n\n  <block wx:elif=\"{{view === 'device'}}\">\n    <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"sensor-row\" data-view=\"temperature\" bindtap=\"navigate\">\n      <view class=\"sensor-icon temperature-icon\">°</view>\n      <view class=\"row-copy\"><text class=\"row-title\">Temperature</text><text class=\"row-caption\">Target {{target}} °C</text></view>\n      <view class=\"row-value\"><text>{{temperature}}</text><text class=\"small-unit\">°C</text></view><text class=\"chevron\">›</text>\n    </button>\n    <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"sensor-row\" data-view=\"water\" bindtap=\"navigate\">\n      <view class=\"sensor-icon\"><view class=\"mini-tank\"><view class=\"mini-fill {{water === 'full' ? 'full' : ''}}\"></view></view></view>\n      <view class=\"row-copy\"><text class=\"row-title\">Water level</text><text class=\"row-caption\">Collection bucket</text></view>\n      <text class=\"row-status {{water === 'full' ? 'warning-text' : ''}}\">{{waterShort}}</text><text class=\"chevron\">›</text>\n    </button>\n    <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"sensor-row\" data-view=\"flow\" bindtap=\"navigate\">\n      <view class=\"sensor-icon\"><view class=\"drop\"></view></view>\n      <view class=\"row-copy\"><text class=\"row-title\">Collection</text><text class=\"row-caption\">Edit sample litres and save a record</text></view>\n      <view class=\"row-value\"><text>{{litres}}</text><text class=\"small-unit\">L</text></view><text class=\"chevron\">›</text>\n    </button>\n    <view class=\"route-card\">\n      <view class=\"card-top\"><text class=\"eyebrow\">SAMPLE VALVE CONTROL</text><text class=\"mode-badge\">{{controlMode}}</text></view>\n      <view class=\"route-line\"><view class=\"route-dot\"></view><text>{{route}}</text></view>\n      <text class=\"muted\">{{automatic ? 'Sample route changes above your target or when the bucket is full.' : 'Tap Resume automatic to restore the sample temperature rule.'}}</text>\n      <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"primary valve-button\" bindtap=\"toggleValve\" disabled=\"{{!canValve}}\" >{{valveLabel}}</button>\n      <button hover-class=\"tap-feedback\" hover-stay-time=\"80\" wx:if=\"{{!automatic}}\" class=\"text-button centered\" bindtap=\"automaticControl\" disabled=\"{{!canAuto}}\">Resume automatic control</button>\n      <text class=\"fine-print\">Display only · no physical valve command</text>\n    </view>\n    <view class=\"footer\"><view class=\"status-dot green\"></view><text>Buttons change the display only</text></view>\n  </block>\n\n  <block wx:elif=\"{{view === 'temperature'}}\">\n    <view class=\"temperature-grid\">\n      <view class=\"card temperature-card\"><text class=\"eyebrow\">SAMPLE WATER</text><view class=\"big-number\">{{temperature}}<text class=\"number-unit\">°C</text></view><text class=\"muted\">Sample value</text><view class=\"stepper\"><button data-step=\"-0.5\" bindtap=\"adjustTemperature\" disabled=\"{{!canCool}}\" aria-label=\"Decrease sample temperature\">−</button><button data-step=\"0.5\" bindtap=\"adjustTemperature\" disabled=\"{{!canWarm}}\" aria-label=\"Increase sample temperature\">+</button></view><text class=\"fine-print\">0.5 °C per tap</text></view>\n      <view class=\"card temperature-card target-card\"><text class=\"eyebrow\">SET TEMPERATURE</text><view class=\"big-number\">{{target}}<text class=\"number-unit\">°C</text></view><view class=\"stepper\"><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" data-step=\"-1\" bindtap=\"adjustTarget\" disabled=\"{{!canDown}}\" aria-label=\"Decrease target by half a degree\">−</button><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" data-step=\"1\" bindtap=\"adjustTarget\" disabled=\"{{!canUp}}\" aria-label=\"Increase target by half a degree\">+</button></view><text class=\"fine-print\">0.5 °C per tap</text></view>\n    </view>\n    <view class=\"card\"><text class=\"eyebrow\">CURRENT ROUTE</text><text class=\"section-value\">{{route}}</text><text class=\"muted\">{{controlMode}} control</text><view class=\"divider\"></view><text class=\"explanation\">At or below the target → bucket 1–3.\nAbove the target → shower 1–2.\nBucket full → shower outlet in the demo.</text><button hover-class=\"tap-feedback\" hover-stay-time=\"80\" class=\"primary spaced\" bindtap=\"automaticControl\" disabled=\"{{!canAuto}}\">{{automatic ? 'Automatic control on' : 'Resume automatic control'}}</button><text class=\"fine-print\">This target changes only the local sample route.</text></view>\n  </block>\n\n  <block wx:elif=\"{{view === 'water'}}\">\n    <view class=\"card water-card\"><text class=\"eyebrow\">COLLECTION BUCKET</text><view class=\"tank-scene\"><view wx:if=\"{{water === 'full'}}\" class=\"overflow left\">••</view><view class=\"tank\"><view wx:if=\"{{water !== 'unknown'}}\" class=\"water-fill {{water === 'full' ? 'full' : ''}}\"><view class=\"water-shine\"></view></view><view class=\"tank-lines\"><view></view><view></view><view></view></view><text class=\"tank-mark\">{{water === 'unknown' ? '?' : water === 'full' ? 'FULL' : 'LOW'}}</text></view><view wx:if=\"{{water === 'full'}}\" class=\"overflow right\">••</view></view><text class=\"section-value {{water === 'full' ? 'warning-text' : ''}}\">{{waterTitle}}</text><text class=\"muted\">{{waterNote}}</text><button class=\"primary spaced\" bindtap=\"toggleWater\">{{water === 'full' ? 'Set bucket to low' : 'Set bucket to full'}}</button></view>\n    <view class=\"info-note\">Use the button to switch between the sample full and low graphics.</view>\n  </block>\n\n  <block wx:elif=\"{{view === 'flow'}}\">\n    <view class=\"card flow-card\"><text class=\"eyebrow\">SAMPLE COLLECTION</text><view class=\"flow-reading\"><view class=\"large-drop\"></view><view class=\"big-number\">{{litres}}<text class=\"number-unit\">L</text></view></view><text class=\"muted\">Litres for the next sample record</text><view class=\"divider\"></view><view class=\"flow-note\">Sample value · changes only when you press a button</view><view class=\"stepper demo-stepper\"><button data-step=\"-1\" bindtap=\"adjustCollection\" disabled=\"{{litres === '0.00'}}\">−1 L</button><button data-step=\"1\" bindtap=\"adjustCollection\">+1 L</button><button data-step=\"10\" bindtap=\"adjustCollection\">+10 L</button></view><button class=\"primary spaced\" bindtap=\"recordSample\">{{loggedIn ? 'Record sample shower for ' + accountName : 'Log in to record a sample shower'}}</button></view>\n    <view class=\"info-note\">Recording adds these litres to the logged-in person’s history and points, then resets the sample counter. Each sample record uses 7 minutes and 40 L shower usage, plus your selected temperature.</view>\n  </block>\n\n  <block wx:elif=\"{{view === 'settings'}}\">\n    <view class=\"card\"><text class=\"row-title\">Standalone button demo</text><text class=\"muted\">All readings are sample values. Buttons update this device’s local data. No internet or motherboard is needed.</text><view class=\"divider\"></view><text class=\"row-title\">Try an account</text><text class=\"muted\">Alex and Blair use password demo1234. Add up to four people using the + button.</text><button class=\"primary spaced\" bindtap=\"showLogin\">Log in to a sample account</button><button class=\"text-button centered\" data-view=\"tariff\" bindtap=\"navigate\">Edit water price →</button></view>\n    <view class=\"motion-setting\"><view><text class=\"row-title\">Gentle animations</text><text class=\"row-caption\">Waves, transitions and touch feedback</text></view><button class=\"motion-toggle {{reducedMotion ? '' : 'enabled'}}\" bindtap=\"toggleMotion\">{{reducedMotion ? 'Off' : 'On'}}</button></view>\n    <view class=\"card\"><text class=\"row-title\">Start again</text><text class=\"muted\">Restore sample people and records, and clear your local demo changes.</text><button class=\"text-button centered\" bindtap=\"resetDemo\">Reset local demo</button></view>\n    <text class=\"fine-print\">Demo passwords are stored locally for this interface demonstration. Use sample passwords only.</text>\n  </block>\n</view>\n";
+const local = require('../../services/local');
+
+Page({
+  data: {
+    ...local.present(local.createInitialState(), null),
+    view: 'home', pageTitle: 'Your water, at a glance.', motionPaused: false,
+    showCollectionDetails: false, selectedReuse: -1, accountMenu: false,
+    authMode: 'login', authPerson: -1, authName: '', authPassword: '', authError: '',
+    priceInput: '', currencyInput: 'CNY', tariffError: ''
+  },
+  onLoad() {
+    this.state = local.createInitialState(); this.accountId = null;
+    try {
+      const saved = wx.getStorageSync(local.STORAGE_KEY);
+      if (local.isValidState(saved)) this.state = saved;
+    } catch (_) {}
+    this.update({ priceInput: this.state.price === null ? '' : String(this.state.price), currencyInput: this.state.currency });
+  },
+  onShow() { this.setData({ motionPaused: false }); },
+  onHide() { this.setData({ motionPaused: true }); },
+  update(patch = {}) {
+    const display = local.present(this.state, this.accountId);
+    try { wx.setStorageSync(local.STORAGE_KEY, this.state); }
+    catch (_) { wx.showToast({ title: 'Changes work now but could not be saved on this device.', icon: 'none' }); }
+    this.setData({ ...display, ...patch });
+  },
+  refreshLocal() { this.update(); wx.showToast({ title: 'Local data refreshed', icon: 'none' }); },
+  onPullDownRefresh() { this.update(); if (wx.stopPullDownRefresh) wx.stopPullDownRefresh(); },
+  navigate(event) {
+    const view = event.currentTarget.dataset.view;
+    const titles = { home: 'Your water, at a glance.', device: 'Button controls', people: 'Your household',
+      tariff: 'Water price', temperature: 'Temperature', water: 'Water level', flow: 'Collection', settings: 'Local settings' };
+    if (titles[view]) this.setData({ view, pageTitle: titles[view], accountMenu: false });
+  },
+  toggleCollectionDetails() { this.setData({ showCollectionDetails: !this.data.showCollectionDetails }); },
+  selectReuse(event) {
+    const index = Number(event.currentTarget.dataset.index);
+    this.setData({ selectedReuse: this.data.selectedReuse === index ? -1 : index });
+  },
+  toggleMotion() { this.state.reducedMotion = !this.state.reducedMotion; this.update(); },
+  toggleAccountMenu() { this.setData({ accountMenu: !this.data.accountMenu }); },
+  addPerson() {
+    this.setData({ view: 'people', pageTitle: 'Add a person', accountMenu: false,
+      authMode: 'profiles', authPerson: -1, authName: '', authPassword: '', authError: '' });
+  },
+  showLogin() {
+    this.setData({ view: 'people', pageTitle: 'Log in', accountMenu: false,
+      authMode: 'login', authPerson: -1, authName: '', authPassword: '', authError: '' });
+  },
+  selectPerson(event) {
+    const person = this.state.people.find(p => p.id === Number(event.currentTarget.dataset.id));
+    if (person) this.setData({ authPerson: person.id, authName: person.name, authPassword: '', authError: '' });
+  },
+  editName(event) { this.setData({ authName: event.detail.value, authError: '' }); },
+  editPassword(event) { this.setData({ authPassword: event.detail.value, authError: '' }); },
+  submitAccount() {
+    try {
+      if (this.data.authMode === 'profiles') this.accountId = local.addPerson(this.state, this.data.authName, this.data.authPassword);
+      else {
+        const person = this.state.people.find(p => p.id === this.data.authPerson);
+        if (!person) throw new Error('Choose your name first.');
+        if (person.password !== this.data.authPassword) throw new Error('Check your password. Sample accounts use demo1234.');
+        this.accountId = person.id;
+      }
+      this.update({ view: 'home', authPassword: '', authError: '' });
+    } catch (error) { this.setData({ authPassword: '', authError: error.message }); }
+  },
+  logoutAccount() { this.accountId = null; this.update({ view: 'home', accountMenu: false, authPassword: '', authName: '', authPerson: -1 }); },
+  editPrice(event) { this.setData({ priceInput: event.detail.value, tariffError: '' }); },
+  editCurrency(event) { this.setData({ currencyInput: event.detail.value.toUpperCase(), tariffError: '' }); },
+  saveTariff() {
+    try { local.saveTariff(this.state, this.data.priceInput, this.data.currencyInput); this.update({ view: 'home', tariffError: '' }); }
+    catch (error) { this.setData({ tariffError: error.message }); }
+  },
+  adjustTarget(event) {
+    this.state.targetHalfDegrees = Math.max(40, Math.min(100, this.state.targetHalfDegrees + Number(event.currentTarget.dataset.step)));
+    this.update();
+  },
+  adjustTemperature(event) {
+    this.state.temperatureC = Math.max(0, Math.min(60, Math.round((this.state.temperatureC + Number(event.currentTarget.dataset.step)) * 10) / 10));
+    this.update();
+  },
+  toggleValve() {
+    if (this.state.full) return;
+    this.state.automatic = false; this.state.route = this.state.route === 'bucket' ? 'shower' : 'bucket'; this.update();
+  },
+  automaticControl() { this.state.automatic = true; this.update(); },
+  toggleWater() { this.state.full = !this.state.full; this.update(); },
+  adjustCollection(event) {
+    const delta = Number(event.currentTarget.dataset.step);
+    this.state.collectedLitres = Math.max(0, Math.min(100000, Math.round((this.state.collectedLitres + delta) * 100) / 100));
+    this.update();
+  },
+  recordSample() {
+    if (this.accountId === null) { this.showLogin(); return; }
+    try { local.recordShower(this.state, this.accountId); this.update(); wx.showToast({ title: 'Sample shower saved', icon: 'success' }); }
+    catch (error) { wx.showToast({ title: error.message, icon: 'none' }); }
+  },
+  resetDemo() {
+    wx.showModal({ title: 'Reset this local demo?', content: 'This clears local demo people, records and settings and restores Alex and Blair.',
+      success: result => {
+        if (!result.confirm) return;
+        this.state = local.createInitialState(); this.accountId = null;
+        this.update({ view: 'home', accountMenu: false, showCollectionDetails: false, selectedReuse: -1,
+          authPerson: -1, authName: '', authPassword: '', authError: '', priceInput: '', currencyInput: 'CNY', tariffError: '' });
+      }
+    });
+  }
+});
+
+page.onLoad();page.onShow();render();
+setupViewport();
+document.addEventListener("visibilitychange",()=>document.hidden?page.onHide():page.onShow());
+</script><script type="module" src="/shared/site-language.js?v=1742b5ab8a"></script></body></html>
