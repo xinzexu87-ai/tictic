@@ -1,24 +1,78 @@
-@import url('https://fonts.googleapis.com/css2?family=Fustat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
-/* One visual vocabulary for the five outer website pages. The mini-program
-   iframe keeps its source typography, colors, controls and layout. */
-:root{--tic-ink:#15324d;--tic-muted:#62798b;--tic-blue:#087fe7;--tic-paper:#f7fbfe;--tic-line:#15324d20;--tic-glass:rgba(255,255,255,.7);--tic-silver:linear-gradient(155deg,#fff,#e2e8ee 50%,#bdcbd6);--tic-radius:16px;}
-html[data-tic-page]{color-scheme:light;background:var(--tic-paper);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--tic-ink);}
-html[data-tic-page] body{background:radial-gradient(ellipse at 8% 0%,#e5f2ff,transparent 540px),var(--tic-paper);color:var(--tic-ink);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
-html[data-tic-page] h1,html[data-tic-page] h2,html[data-tic-page] h3{font-family:Fustat,Inter,sans-serif;font-weight:700;}
-html[data-tic-page] ::selection{background:#b7defd;color:var(--tic-ink);}
-html[data-tic-page="home"] .page{background:transparent;}
-html[data-tic-page="home"] .section-kicker,html[data-tic-page="product"] .eyebrow,html[data-tic-page="product"] .section-kicker{color:#4c7c9d;}
-html[data-tic-page="demo"] .demo-page{background:radial-gradient(ellipse at 8% 0%,#e5f2ff,transparent 55%),var(--tic-paper);}
-html[data-tic-page="team"] .team-hero{font-family:Inter,sans-serif;}
-/* Shared page chrome is isolated from each page's existing component styles. */
-html{scroll-padding-top:110px}body{padding-top:100px;box-sizing:border-box}
-html[data-tic-page="demo"] body{padding-top:0}
-html[data-tic-page="team"] .team-hero{height:auto;min-height:calc(100svh - 100px)}
-html[data-tic-page="team"] .team-content{height:auto;min-height:calc(100svh - 100px)}
-@keyframes reveal-card{from{opacity:0;transform:translateY(2rem)}to{opacity:1;transform:translateY(0)}}
-@supports(animation-timeline:view(block)){
-  @media(prefers-reduced-motion:no-preference){
-    [data-scroll-reveal]{animation:reveal-card 1ms linear both!important;animation-timeline:view(block)!important;animation-range:entry 0% entry 100%!important}
-  }
+/* Fonts are requested by site-menu.js (or a non-blocking <link data-fonts>), never by @import,
+   so an unreachable font host can't hold up the page. */
+/* Shared Tic Tic tokens, page atmosphere and footer for all five pages.
+   Visual language: periwinkle paper, soft light, wide uppercase display type,
+   near-black ink, pill labels and dark pill buttons. */
+:root{
+  --tt-bg:#c9d2e7;
+  --tt-bg-2:#dde3ef;
+  --tt-ink:#181520;
+  --tt-ink-2:#231b35;
+  --tt-muted:rgba(24,21,32,.6);
+  --tt-line:rgba(24,21,32,.24);
+  --tt-line-soft:rgba(24,21,32,.12);
+  --tt-water:#0a7be0;
+  --tt-display:"Anybody","Archivo","PingFang SC","Microsoft YaHei",sans-serif;
+  --tt-text:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --tt-pad:20px;
+  --tt-ease:cubic-bezier(.22,1,.36,1);
+  /* Kept for older component styles that still read these names. */
+  --tic-ink:var(--tt-ink);--tic-paper:var(--tt-bg);--tic-blue:var(--tt-water);--tic-muted:var(--tt-muted);
 }
-@media(prefers-reduced-motion:reduce){[data-scroll-reveal]{animation:none!important;transform:none!important;opacity:1!important}}
+html[data-tic-page]{color-scheme:light;background:var(--tt-bg);color:var(--tt-ink)}
+html[data-tic-page] body{
+  margin:0;background:var(--tt-bg);color:var(--tt-ink);
+  font-family:var(--tt-text);font-weight:500;font-size:16px;line-height:1.3;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+/* Fixed soft light behind every page: a rose bloom and a white haze. */
+html[data-tic-page] body::before{
+  content:"";position:fixed;inset:-10vh -10vw;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38vw 30vw at 46% 12%,rgba(241,217,226,.9),transparent 70%),
+    radial-gradient(34vw 34vw at 62% 72%,rgba(240,226,232,.75),transparent 70%),
+    radial-gradient(40vw 40vw at 12% 64%,rgba(232,237,250,.8),transparent 72%),
+    var(--tt-bg);
+  transform:translate3d(0,calc(var(--tt-atmos,0) * -6vh),0);
+}
+html.tt-menu-open{overflow:hidden}
+html[data-tic-page] ::selection{background:var(--tt-ink);color:var(--tt-bg)}
+
+/* Pills and dark pill buttons, shared with the 3D product page. */
+.tt-pill{display:inline-flex;align-items:center;min-height:22px;padding:4px 8px;border:1px solid currentColor;border-radius:100px;font:500 14px/14px var(--tt-text);white-space:nowrap}
+.tt-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:0 22px;border:0;border-radius:100px;background:var(--tt-ink);color:#fff;font:400 12px/1 var(--tt-display);font-stretch:118%;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background-color .3s,transform .3s var(--tt-ease)}
+.tt-btn:hover{background:#2e2840}
+.tt-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .35s var(--tt-ease)}
+.tt-btn:hover svg{transform:translateX(3px)}
+.tt-btn-light{background:transparent;color:var(--tt-ink);box-shadow:inset 0 0 0 1px var(--tt-ink)}
+.tt-btn-light:hover{background:var(--tt-ink);color:#fff}
+
+/* Footer */
+.tt-footer{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:64px;padding:120px var(--tt-pad) 28px;font:500 14px/1.45 var(--tt-text);color:var(--tt-ink)}
+.tt-footer a{color:inherit;text-decoration:none}
+.tt-footer-links{grid-column:1/span 4;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tt-footer-links a{position:relative}
+.tt-footer-links a::after,.tt-footer-credits a::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--tt-ease)}
+.tt-footer-links a:hover::after,.tt-footer-links a[aria-current]::after,.tt-footer-credits a:hover::after{transform:scaleX(1);transform-origin:left}
+.tt-footer-credits{grid-column:7/span 3;display:flex;flex-direction:column;gap:14px;color:var(--tt-ink-2)}
+.tt-footer-credits a{position:relative;white-space:nowrap}
+.tt-footer-note{grid-column:10/-1;display:flex;flex-direction:column;gap:14px;color:var(--tt-ink-2)}
+.tt-footer-note p:first-child{color:var(--tt-ink)}
+.tt-footer p{margin:0}
+.tt-footer-base{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between}
+.tt-footer .brand{display:flex;align-items:center;gap:10px}
+.tt-footer .symbol{position:relative;overflow:hidden;display:block;width:22px;height:33px;flex:none}
+.tt-footer .symbol img{position:absolute;max-width:none;width:96px;height:96px;left:-38px;top:-19px;filter:url("logo-filter.svg#paper-to-alpha")}
+.tt-footer .word{font:640 26px/1 var(--tt-display);font-stretch:118%;letter-spacing:.01em;text-transform:uppercase}
+.tt-pixel-drop{width:21px;height:27px;fill:var(--tt-ink)}
+@media(max-width:900px){
+  .tt-footer{grid-template-columns:1fr 1fr;row-gap:40px;padding-top:88px}
+  .tt-footer-links{grid-column:1}
+  .tt-footer-credits{grid-column:2}
+  .tt-footer-note{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .tt-footer{grid-template-columns:1fr}
+  .tt-footer-links,.tt-footer-credits,.tt-footer-note{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){html[data-tic-page] body::before{transform:none}}

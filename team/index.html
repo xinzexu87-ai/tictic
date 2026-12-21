@@ -1,19 +1,120 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#242729" />
-    <meta name="description" content="Meet the five members behind Tic Tic, a shower warm-up water recovery project." />
-    <title>Tic Tic — Our Team</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23242729'/%3E%3Cpath d='M32 11C27 21 18 30 18 39a14 14 0 0 0 28 0c0-9-9-18-14-28Z' fill='white'/%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/index-YHGyyGZ2.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D9Ud2aTc.css">
-  <link rel="stylesheet" href="/shared/site-menu.css?v=1742b5ab8a"><script type="module" src="/shared/site-menu.js?v=1742b5ab8a"></script></head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c9d2e7">
+  <script src="../site/boot.js?v=studio-10"></script>
+  <meta name="description" content="Meet the five members behind Tic Tic, a shower warm-up water recovery project.">
+  <title>Tic Tic — Our Team</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9'%3E%3Cpath fill='%23181520' d='M3 0h1v1h1v2h1v2h1v3H6v1H1V8H0V5h1V3h1V1h1z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts never block the page: if the font host is unreachable, the page uses fallback fonts. -->
+  <link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../site/site.css?v=studio-10">
+  <link rel="stylesheet" href="../site/pages.css?v=studio-10">
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+  <script type="module" src="../site/page.js?v=studio-10"></script>
+<link rel="stylesheet" href="/shared/site-menu.css?v=3604f906ae"><script type="module" src="/shared/site-menu.js?v=3604f906ae"></script></head>
+<body class="tt-loading" data-page="team">
+  <a class="tt-skip" href="#main">Skip to content</a>
+  <div class="tt-loader" aria-hidden="true"><div class="tt-loader-mark"><svg class="tt-loader-drop" viewBox="0 0 7 9"></svg><span class="tt-loader-word" data-no-translate>Tic Tic</span><span class="tt-loader-count">000</span></div></div>
+  <canvas class="tt-gl" aria-hidden="true"></canvas>
+  <main id="main">
+    <section class="tt-grid tt-page-hero tt-story-hero" aria-labelledby="team-title">
+      <h1 class="d-xl tt-hero-title" id="team-title">
+        <span class="line"><span>Five people.</span></span>
+        <span class="line"><span>One drop</span></span>
+        <span class="line"><span>at a time.</span></span>
+      </h1>
+      <div class="tt-hero-side">
+        <div class="gl-anchor" data-gl="drop" aria-hidden="true"></div>
+        <p class="note">Tic Tic is a shower warm-up water recovery project. Its five roles cover strategy, marketing, technology, finance and product design.</p>
+      </div>
+    </section>
+    <ul class="tt-roles" aria-label="Roles">
+      <li>CEO</li><li>CMO</li><li>CTO</li><li>CFO</li><li>CPO</li>
+    </ul>
+
+    <section class="tt-section tt-values" aria-labelledby="values-title">
+      <h2 class="sr-only" id="values-title">How we work</h2>
+      <div class="gl-anchor tt-values-figure" data-gl="shower"></div>
+      <div class="tt-values-grid">
+        <article data-rise>
+          <svg class="tt-icon" viewBox="0 0 9 9" aria-hidden="true"><path d="M1 1h7v5H4L2 8V6H1z"/></svg>
+          <h3>Listen to households</h3>
+          <p>Customer research and clear messaging turn product features into benefits people can understand and evaluate.</p>
+        </article>
+        <article data-rise>
+          <svg class="tt-icon" viewBox="0 0 9 9" aria-hidden="true"><path d="M2 2h5v5H2zM3 0h1v2H3zm2 0h1v2H5zM3 7h1v2H3zm2 0h1v2H5zM0 3h2v1H0zm0 2h2v1H0zm7-2h2v1H7zm0 2h2v1H7z"/></svg>
+          <h3>Prototype and test</h3>
+          <p>Temperature sensing, automatic water diversion and Arduino-based control, tested until hardware and software work reliably together.</p>
+        </article>
+        <article data-rise>
+          <svg class="tt-icon" viewBox="0 0 9 9" aria-hidden="true"><path d="M3 0h3v1h1v1h1v5H7v1H6v1H3V8H2V7H1V2h1V1h1zm1 2v5h1V2z"/></svg>
+          <h3>Keep it affordable</h3>
+          <p>Component costs, budgets and pricing are weighed against useful features, so the product stays financially workable.</p>
+        </article>
+        <article data-rise>
+          <svg class="tt-icon" viewBox="0 0 9 9" aria-hidden="true"><path d="M4 0h1v1h1v1h1v1h1v1h1v1H8v4H1V5H0V4h1V3h1V2h1V1h1zM4 6v3h1V6z"/></svg>
+          <h3>Design for real bathrooms</h3>
+          <p>Physical form, storage, cleaning access and the reuse process, shaped so water recovery is convenient at home.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="tt-section tt-members" aria-labelledby="members-title">
+      <div class="tt-members-head">
+        <h2 class="d-lg" id="members-title" data-rise>The team</h2>
+        <span class="tt-pill">5 roles</span>
+      </div>
+      <ul class="tt-member-grid">
+        <li class="tt-member wide" data-rise>
+          <figure><img src="../images/team/ceo-julia-jin.jpg" alt="Portrait of Julia Jin" loading="lazy" style="object-position:50% 14%"><span class="tt-pill">CEO</span></figure>
+          <h3>Julia Jin</h3><p class="role">Chief Executive Officer</p>
+          <p>Julia guides Tic Tic's vision and brings the team together. She connects strategy, priorities, and partnerships to move the project toward a practical way for households to recover and reuse shower warm-up water.</p>
+        </li>
+        <li class="tt-member wide" data-rise>
+          <figure><img src="../images/team/cmo-jared-cao.png" alt="Portrait of Jared Cao" loading="lazy" style="object-position:50% 14%"><span class="tt-pill">CMO</span></figure>
+          <h3>Jared Cao</h3><p class="role">Chief Marketing Officer</p>
+          <p>Jared connects Tic Tic with the households it aims to serve. Jared's role focuses on customer research, brand messaging, and outreach, turning product features into clear benefits that people can understand and evaluate.</p>
+        </li>
+        <li class="tt-member" data-rise>
+          <figure><img src="../images/team/cto-carson-shao.png" alt="Portrait of Carson Shao" loading="lazy" style="object-position:50% 6%"><span class="tt-pill">CTO</span></figure>
+          <h3>Carson Shao</h3><p class="role">Chief Technology Officer</p>
+          <p>Carson leads Tic Tic's technical development, focusing on temperature sensing, automatic water diversion, and Arduino-based control. He translates the concept into prototypes and tests how the hardware and software can work reliably together.</p>
+        </li>
+        <li class="tt-member" data-rise>
+          <figure><img src="../images/team/cfo-sharron-liu.jpg" alt="Portrait of Sharron Liu" loading="lazy" style="object-position:50% 14%"><span class="tt-pill">CFO</span></figure>
+          <h3>Sharron Liu</h3><p class="role">Chief Financial Officer</p>
+          <p>Sharron shapes Tic Tic's financial plan. She examines component costs, budgets, pricing, and business assumptions to help the team balance useful features with affordability and a financially workable product.</p>
+        </li>
+        <li class="tt-member" data-rise>
+          <figure><img src="../images/team/cpo-chloe-feng.jpg" alt="Portrait of Chloe Feng" loading="lazy" style="object-position:50% 14%"><span class="tt-pill">CPO</span></figure>
+          <h3>Chloe Feng</h3><p class="role">Chief Product Officer</p>
+          <p>Chloe shapes Tic Tic's product design and everyday user experience. She connects user needs with the physical form, storage, cleaning access, and reuse process, helping the team make water recovery convenient in real bathrooms.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="tt-section tt-quote" aria-label="Our aim">
+      <blockquote data-rise>
+        <p>“Our aim: make water recovery an ordinary part of showering.”</p>
+        <footer>The Tic Tic team</footer>
+      </blockquote>
+    </section>
+
+    <section class="tt-section tt-capabilities" aria-labelledby="work-title">
+      <h2 class="d-lg" id="work-title" data-rise>Every role has a part to play. <a class="tt-underline" href="../product/">See what we are building</a></h2>
+      <ul class="tt-rows">
+        <li><a href="../product/"><span>Interactive 3D product explorer</span><span class="tags">3D, Hardware, Wiring</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+        <li><a href="../demo/"><span>Companion app demo</span><span class="tags">App, Mini-program, Sample data</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+        <li><a href="../pricing/"><span>Pro and Pro Max comparison</span><span class="tags">Pricing, Hardware</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+        <li><a href="../"><span>Save the first drops for a second life</span><span class="tags">Story, 3D, Calculator</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+      </ul>
+    </section>
+  </main>
+  <tic-site-footer></tic-site-footer>
+</body>
 </html>

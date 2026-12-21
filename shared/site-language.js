@@ -1,4 +1,4 @@
-import {dictionary,translateDynamic} from './translations.js?v=1742b5ab8a';
+import {dictionary,translateDynamic} from './translations.js?v=3604f906ae';
 const lowerDictionary=Object.fromEntries(Object.entries(dictionary).map(([key,value])=>[key.toLowerCase(),value]));
 const key='tic-tic-language';
 let language='en';try{language=localStorage.getItem(key)==='zh'?'zh':'en';}catch{}
@@ -11,11 +11,15 @@ function translate(root=document.body){
   let node;while(node=walk.nextNode()){
     const previous=originals.get(node);
     const original=previous&&node.nodeValue===previous.rendered?previous.original:node.nodeValue;
-    const rendered=t(original);originals.set(node,{original,rendered});if(node.nodeValue!==rendered)node.nodeValue=rendered;
+    const translated=t(original);
+    // Keep both halves of the name on one line, even in translated headings.
+    const rendered=node.parentElement.closest('h1,h2,h3,[data-tic-wordmark]')
+      ? translated.replace(/\bTic Tic\b/g,'Tic\u00a0Tic') : translated;
+    originals.set(node,{original,rendered});if(node.nodeValue!==rendered)node.nodeValue=rendered;
   }
-  root.querySelectorAll('[aria-label],[placeholder],[title]').forEach(element=>{
+  root.querySelectorAll('[aria-label],[placeholder],[title],img[alt]').forEach(element=>{
     let saved=attributes.get(element)||{};
-    for(const name of ['aria-label','placeholder','title'])if(element.hasAttribute(name)){
+    for(const name of ['aria-label','placeholder','title','alt'])if(element.hasAttribute(name)){
       const current=element.getAttribute(name),previous=saved[name];const original=previous&&current===previous.rendered?previous.original:current;
       const rendered=t(original);saved[name]={original,rendered};if(current!==rendered)element.setAttribute(name,rendered);
     }attributes.set(element,saved);

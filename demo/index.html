@@ -1,3 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#ffffff"/><title>Tic Tic · Interactive phone demo</title><meta name="description" content="Try the Tic Tic mini-program with local sample accounts, shower controls, water savings and history. No connection required."/><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23087fe7'/%3E%3Cpath d='M16 5C13 11 8 16 8 21a8 8 0 0016 0c0-5-5-10-8-16z' fill='white'/%3E%3C/svg%3E"/>  <script type="module" crossorigin src="./assets/index-DbW5nvrz.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cd29tjdO.css">
-<link rel="stylesheet" href="/shared/site-menu.css?v=1742b5ab8a"><script type="module" src="/shared/site-menu.js?v=1742b5ab8a"></script></head><body><div id="root"></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c9d2e7">
+  <script src="../site/boot.js?v=studio-10"></script>
+  <meta name="description" content="Try the Tic Tic mini-program with local sample accounts, shower controls, water savings and history. No connection required.">
+  <title>Tic Tic — Interactive app demo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9'%3E%3Cpath fill='%23181520' d='M3 0h1v1h1v2h1v2h1v3H6v1H1V8H0V5h1V3h1V1h1z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts never block the page: if the font host is unreachable, the page uses fallback fonts. -->
+  <link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="../site/site.css?v=studio-10">
+  <link rel="stylesheet" href="../site/pages.css?v=studio-10">
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.min.js","three/addons/":"../vendor/three/addons/"}}</script>
+  <script type="module" src="../site/page.js?v=studio-10"></script>
+<link rel="stylesheet" href="/shared/site-menu.css?v=3604f906ae"><script type="module" src="/shared/site-menu.js?v=3604f906ae"></script></head>
+<body class="tt-loading" data-page="demo">
+  <a class="tt-skip" href="#main">Skip to content</a>
+  <div class="tt-loader" aria-hidden="true"><div class="tt-loader-mark"><svg class="tt-loader-drop" viewBox="0 0 7 9"></svg><span class="tt-loader-word" data-no-translate>Tic Tic</span><span class="tt-loader-count">000</span></div></div>
+  <canvas class="tt-gl" aria-hidden="true"></canvas>
+  <main id="main">
+    <section class="tt-grid tt-page-hero" aria-labelledby="demo-title">
+      <h1 class="d-xl tt-hero-title" id="demo-title">
+        <span class="line"><span>The Tic Tic</span></span>
+        <span class="line"><span>app demo</span></span>
+      </h1>
+      <p class="note">A local, interactive version of the Tic Tic mini-program. It runs in your browser with sample data; nothing is sent anywhere.</p>
+    </section>
+    <div class="tt-section tt-grid tt-meta">
+      <dl style="grid-column:1/span 2"><div><dt>Platform</dt><dd>WeChat mini-program,<br>shown in a phone frame</dd></div></dl>
+      <dl style="grid-column:3/span 2"><div><dt>Views</dt><dd>Overview<br>Controls<br>Settings</dd></div><div><dt>Data</dt><dd>Sample values on this device</dd></div></dl>
+      <div style="grid-column:7/span 4"><p class="t-label t-muted">Try it</p><p class="wide" style="margin-top:6px">Tap the sample cards to change the temperature and the collected litres, record a shower for a household member, or set a water price to see potential savings.</p><a class="tt-underline-link" href="#phone">Open the demo</a></div>
+    </div>
+
+    <section class="tt-section tt-phone-stage" id="phone" aria-label="Interactive phone demo">
+      <div class="tt-phone-frame-wrap" data-header-clear>
+        <div class="gl-anchor" data-gl="drop" style="position:absolute;left:12%;top:18%;width:10vw;height:10vw"></div>
+        <div class="gl-anchor" data-gl="drop-small" style="position:absolute;right:14%;top:58%;width:6vw;height:6vw"></div>
+        <div class="gl-anchor" data-gl="shower" style="position:absolute;right:10%;top:12%;width:12vw;height:12vw"></div>
+        <div class="phone-footprint">
+          <section class="phone-frame" aria-label="Phone presentation frame">
+            <div class="phone-display">
+              <div class="status-bar" aria-hidden="true"><span>9:41</span><div class="status-icons"><svg width="15" height="12" viewBox="0 0 15 12"><path d="M1 9v2m4-5v5m4-8v8m4-11v11" stroke="currentColor" stroke-width="2"/></svg><svg width="16" height="12" viewBox="0 0 18 14"><path d="M1 4Q9-2 17 4M4 7q5-4 10 0M7 10q2-2 4 0" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="9" cy="13" r="1"/></svg><span class="battery"></span></div></div>
+              <iframe src="./app.html?v=5070d9458fd9" title="Tic Tic interactive mini-program demo" class="app-display"></iframe>
+              <div class="home-area" aria-hidden="true"><span></span></div>
+            </div>
+            <div class="dynamic-island" aria-hidden="true"></div>
+            <span class="side-button side-button-left" aria-hidden="true"></span><span class="side-button side-button-right" aria-hidden="true"></span>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-capabilities" aria-labelledby="inside-title">
+      <h2 class="d-lg" id="inside-title" data-rise>Every shower adds to one household total.</h2>
+      <ul class="tt-rows">
+        <li><div class="row"><span>Household overview with the litres collected together</span><span class="tags">Overview</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></div></li>
+        <li><div class="row"><span>Sample temperature and collection you can change with a tap</span><span class="tags">Overview, Controls</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></div></li>
+        <li><div class="row"><span>Open or close the shower valve, or let automatic control decide</span><span class="tags">Controls</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></div></li>
+        <li><div class="row"><span>Set a water price to see potential savings if the water is reused</span><span class="tags">Settings</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></div></li>
+        <li><div class="row"><span>Add up to four people and record sample showers for each</span><span class="tags">Household</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></div></li>
+      </ul>
+      <div class="tt-included-foot" data-rise>
+        <a class="tt-btn" href="../product/">Explore the product<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+        <a class="tt-btn tt-btn-light" href="../pricing/">Compare models<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <tic-site-footer></tic-site-footer>
+</body>
+</html>

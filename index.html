@@ -3,215 +3,228 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Tic Tic — catch the flows, let savings grow. Give the first water from your warming shower somewhere better to go.">
-  <title>Tic Tic — For every drop.</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230084ff'/%3E%3Cpath d='M32 11C26 21 17 31 17 40a15 15 0 0 0 30 0c0-9-9-19-15-29Z' fill='white'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#c9d2e7">
+  <script src="site/boot.js?v=studio-10"></script>
+  <meta name="description" content="Tic Tic is a shower attachment in development. It catches the cold water that runs while your shower warms up, so it can be used again.">
+  <title>Tic Tic — Save the first drops for a second life</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9'%3E%3Cpath fill='%23181520' d='M3 0h1v1h1v2h1v2h1v3H6v1H1V8H0V5h1V3h1V1h1z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=laundry-1">
-  <script type="module" src="app.js?v=laundry-1"></script>
-  <script type="module" src="story.js?v=laundry-1"></script>
-<link rel="stylesheet" href="/shared/site-menu.css?v=1742b5ab8a"><script type="module" src="/shared/site-menu.js?v=1742b5ab8a"></script></head>
-<body>
-  <canvas class="journey-canvas" aria-hidden="true"></canvas>
-  <div class="reading-progress" aria-hidden="true"></div>
-  <div class="page" id="home">
-    <div class="ambient" aria-hidden="true"><span></span><span></span></div>
-
-
-    <main>
-      <div class="hero-track">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="tiny-drop" aria-hidden="true"></span>A drop of water’s journey.</div>
-          <h1 id="hero-title">A drop of water.<br>A world of<br class="desktop-break"><em>possibility.</em></h1>
-          <p class="description">Your shower is warming up. Tic Tic catches the first water, so its journey can continue.</p>
-          <a class="primary-button" href="product/">Explore the product <span class="arrow-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <div class="hero-note">One small save. A new beginning.</div>
-        </div>
-        <div class="hero-art shower-scene">
-          <div class="shower-halo" aria-hidden="true"></div>
-          <img class="shower-head" src="assets/journey-shower.png" alt="A silver shower head releasing the start of a drop’s journey" width="1254" height="1254" fetchpriority="high">
-          <div class="shower-caption"><span>01 / THE BEGINNING</span><p>A better destination<br>starts here.</p></div>
-          <span class="concept-label">Illustrative shower concept</span>
-        </div>
-        <div class="scroll-cue"><span>Scroll to follow its journey</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
-      </section>
-      </div>
-
-      <section class="proof-strip" aria-label="Product design at a glance" id="proof">
-        <div class="product-intro" data-reveal>
-          <div class="product-brand"><img src="shared/conphoto.png" alt="Tic Tic — Smart Shower System" width="1254" height="1254" loading="lazy"></div>
-          <span class="development-tag"><span></span> In development</span>
-          <p class="section-kicker">Meet Tic Tic</p>
-          <h2>Warm up your shower.<br>Keep the water.</h2>
-          <p>A water-saving shower attachment. It collects the cold flow, switches when warm, and tracks what you keep.</p>
-          <a class="text-link" href="demo/">Try the app <span aria-hidden="true">↘</span></a>
-        </div>
-        <div class="stats-grid" data-reveal="group">
-          <div class="stat"><span class="stat-value" aria-hidden="true"><span data-count="1">1</span></span><span class="sr-only">One</span><span class="stat-label">shower attachment</span></div>
-          <div class="stat"><span class="stat-value" aria-hidden="true"><span data-count="3">3</span></span><span class="sr-only">Three</span><span class="stat-label">functions: collect, alert, track</span></div>
-          <div class="stat"><span class="stat-value" aria-hidden="true"><span data-count="2">2</span></span><span class="sr-only">Two</span><span class="stat-label">ways to join: buy or rent (planned)</span></div>
-        </div>
-      </section>
-
-      <div class="storage-track" id="saving-water">
-        <section class="storage-section" aria-labelledby="storage-title">
-          <div class="storage-copy">
-            <p class="section-kicker">02 / KEEP THE GOOD FLOW</p>
-            <h2 id="storage-title">A little saved.<br>A lot of possibility.</h2>
-            <p>The first water finds a home in Tic Tic. Kept here, ready for its next use.</p>
-            <div class="storage-stage" aria-hidden="true"><span class="stage-number">02</span><span class="scene-caption">Water worth keeping.</span></div>
-          </div>
-          <div class="storage-art" role="img" aria-label="The Tic Tic tank fills with saved shower water, then releases it through its side outlet to continue down the page.">
-            <div class="saving-tank">
-              <img class="tank-image" src="assets/tank-empty.png" alt="" width="1122" height="1402" loading="lazy">
-              <span class="tank-static-water" aria-hidden="true"></span>
-            </div>
-            <p class="tank-status" aria-hidden="true">Saved for a second life</p>
-            <a class="tank-product-link" href="product/">Explore the device</a>
-          </div>
-        </section>
-      </div>
-
-      <section class="story-section how-section" id="how-it-works" aria-labelledby="how-title">
-        <div class="section-intro" data-reveal>
-          <p class="section-kicker">A better everyday routine</p>
-          <h2 id="how-title">How it works</h2>
-          <p class="section-description">One familiar routine. More water kept.</p>
-        </div>
-        <div class="steps-grid" data-reveal="group">
-          <article class="step"><span class="step-number" aria-hidden="true">01</span><h3>Catch</h3><p>Cold water goes into a storage container as your shower warms up.</p></article>
-          <article class="step"><span class="step-number" aria-hidden="true">02</span><h3>Switch</h3><p>At your selected temperature, the valve switches to your shower.</p></article>
-          <article class="step"><span class="step-number" aria-hidden="true">03</span><h3>Reuse</h3><p>Use what you collected around the home. Track the volume in the app.</p></article>
-        </div>
-      </section>
-
-      <section class="reuse-section story-section" id="reuse" aria-labelledby="reuse-title">
-        <div class="reuse-heading" data-reveal>
-          <div><p class="section-kicker">A second life for water</p><h2 id="reuse-title">Same water.<br>New possibilities.</h2></div>
-          <p class="section-description">From shower warm-up to everyday reuse.<br>Choose an idea and watch it happen.</p>
-        </div>
-        <div class="reuse-cinema" data-reveal>
-          <div class="reuse-tabs" role="tablist" aria-label="Water reuse ideas">
-            <button class="reuse-tab" id="garden-tab" role="tab" aria-selected="true" aria-controls="garden-panel" data-reuse="garden">01 <span>Water plants</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-            <button class="reuse-tab" id="cleaning-tab" role="tab" aria-selected="false" aria-controls="cleaning-panel" tabindex="-1" data-reuse="cleaning">02 <span>Clean floors</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-            <button class="reuse-tab" id="laundry-tab" role="tab" aria-selected="false" aria-controls="laundry-panel" tabindex="-1" data-reuse="laundry">03 <span>Washing machine</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-          </div>
-          <div class="reuse-panel" id="garden-panel" role="tabpanel" aria-labelledby="garden-tab">
-            <div class="film-frame">
-              <video class="reuse-video" muted playsinline preload="none" poster="https://images.pexels.com/videos/4725528/hand-holding-pouring-pouring-water-4725528.jpeg?auto=compress&amp;w=1280" aria-label="Reuse idea: watering plants with a watering can" aria-describedby="film-context">
-                <source src="https://videos.pexels.com/video-files/4725528/4725528-hd_1280_720_30fps.mp4" type="video/mp4">
-                Watch the <a href="https://www.pexels.com/video/video-of-person-watering-the-plants-4725528/">plant-watering video</a>.
-              </video>
-              <span class="film-badge">A little water. A greener day.</span>
-            </div>
-            <div class="film-caption"><h3>Give your plants the next drop.</h3><p>Put collected warm-up water in your watering can.</p></div>
-          </div>
-          <div class="reuse-panel" id="cleaning-panel" role="tabpanel" aria-labelledby="cleaning-tab" hidden>
-            <div class="film-frame">
-              <video class="reuse-video" muted playsinline preload="none" poster="https://images.pexels.com/videos/6195524/pexels-photo-6195524.jpeg?auto=compress&amp;w=1280" aria-label="Reuse idea: cleaning a floor with a mop and bucket" aria-describedby="film-context">
-                <source src="https://videos.pexels.com/video-files/6195524/6195524-hd_1280_720_25fps.mp4" type="video/mp4">
-                Watch the <a href="https://www.pexels.com/video/floor-being-mopped-6195524/">floor-cleaning video</a>.
-              </video>
-              <span class="film-badge">Keep the water. Refresh your space.</span>
-            </div>
-            <div class="film-caption"><h3>A fresh purpose for your next clean.</h3><p>Use the collected water to fill your mop bucket.</p></div>
-          </div>
-          <div class="reuse-panel" id="laundry-panel" role="tabpanel" aria-labelledby="laundry-tab" hidden>
-            <div class="film-frame">
-              <img class="reuse-image" src="assets/laundry-washing-machine.png" alt="A white front-loading washing machine in a calm blue-gray laundry room" loading="lazy" decoding="async" width="1672" height="941">
-              <span class="film-badge">Saved water. A fresh possibility.</span>
-            </div>
-            <div class="film-caption"><h3>A fresh start for laundry day.</h3><p>Collected warm-up water could support laundry in a compatible reuse system.</p></div>
-          </div>
-          <p class="film-context" id="film-context">Reuse ideas shown in stock footage and illustrative imagery. Tic Tic is in development.</p>
-          <p class="film-error" hidden>Video unavailable. <a href="https://www.pexels.com/video/video-of-person-watering-the-plants-4725528/" target="_blank" rel="noopener">Watch at the source ↗</a></p>
-        </div>
-      </section>
-
-      <section class="impact-section story-section" id="impact" aria-labelledby="impact-title">
-        <div class="impact-copy" data-reveal>
-          <p class="section-kicker">Small saves add up</p>
-          <h2 id="impact-title">Imagine what<br>you could keep.</h2>
-          <p class="section-description">Try your own daily reuse scenario.</p>
-          <div class="impact-controls">
-            <label for="litres-input"><span>Water reused per shower</span><output id="litres-value" for="litres-input">5 L</output></label>
-            <input type="range" id="litres-input" min="1" max="15" step="0.5" value="5" aria-describedby="estimate-note">
-            <label for="showers-input"><span>Household showers per day</span><output id="showers-value" for="showers-input">2</output></label>
-            <input type="range" id="showers-input" min="1" max="8" step="1" value="2" aria-describedby="estimate-note">
-          </div>
-          <p class="estimate-note" id="estimate-note">Illustrative estimate, not measured Tic Tic performance. Assumes this amount is collected and reused every shower, every day.</p>
-        </div>
-        <div class="impact-result" data-reveal>
-          <div class="water-vessel" aria-hidden="true"><div class="vessel-marks"></div><div class="vessel-fill"><span class="water-surface"></span></div><span class="vessel-label">Every drop adds up.</span></div>
-          <div class="impact-number"><span class="impact-overline">Water reused in one year</span><output id="annual-water" for="litres-input showers-input">3,650</output><span class="impact-unit">litres</span></div>
-          <p class="impact-formula" id="impact-formula">5 L × 2 showers × 365 days</p>
-          <span class="sr-only" id="estimate-announcement" role="status"></span>
-        </div>
-        <noscript><p class="estimate-note">Example: 5 litres × 2 showers a day × 365 days = 3,650 litres a year. Enable JavaScript to adjust it.</p></noscript>
-      </section>
-
-      <section class="story-section features-section" id="features" aria-labelledby="features-title">
-        <div class="section-intro" data-reveal>
-          <p class="section-kicker">More purpose in every drop</p>
-          <h2 id="features-title">Small changes. Everyday benefits.</h2>
-        </div>
-        <div class="features-grid" data-reveal="group">
-          <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C9 8 5 12 5 16a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/><path d="M8 16a4 4 0 0 0 4 4"/></svg></span><h3>Automatic water collection</h3><p>Collects warm-up water automatically.</p></article>
-          <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14.5V5a3 3 0 0 1 6 0v9.5a5 5 0 1 1-6 0ZM12 8v9M17 5h3M17 9h2"/></svg></span><h3>Know when it’s ready</h3><p>App alerts when your chosen temperature is reached.</p></article>
-          <article class="feature-card"><span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 16v-3M12 16V9M15 16v-5M10 6h4"/></svg></span><h3>See what you collect</h3><p>Collected litres, recorded in the companion app.</p></article>
-        </div>
-      </section>
-
-      <section class="company-section story-section" id="company" aria-labelledby="company-title">
-        <div data-reveal><p class="section-kicker">The company behind the flow</p><h2 id="company-title">We’re Tic Tic.<br>Built around better habits.</h2><p class="section-description">Our aim: make water recovery an ordinary part of showering.</p></div>
-        <div class="company-facts" data-reveal="group">
-          <div><span>Who it’s for</span><p>Water-conscious households, especially where water costs are high.</p></div>
-          <div><span>Our development focus</span><p>Reliable valves, installation compatibility and household trials.</p></div>
-          <div><span>What we’ll measure</span><p>Litres collected and reused, diversion accuracy, leaks and continued use.</p></div>
-        </div>
-      </section>
-
-      <section class="life-section" id="get-started" aria-labelledby="life-title">
-        <div class="life-frame">
-          <div class="life-copy">
-            <p class="section-kicker">THE NEXT CHAPTER / LIFE</p>
-            <h2 id="life-title">Every drop saved<br>can create <em>more life.</em></h2>
-            <p>From your morning routine to something worth growing.</p>
-          </div>
-          <div class="ecosystem" role="img" aria-label="A small meadow grows greener and white flowers bloom as saved water reaches the soil">
-            <div class="soil-light" aria-hidden="true"></div>
-            <div class="garden-row" aria-hidden="true"><div class="garden-plant" data-plant="0" style="--i:0"><img class="plant-body" src="assets/journey-plant.png" alt="" width="1024" height="1536" loading="lazy"><img class="plant-bloom" src="assets/journey-flower.png" alt="" width="1024" height="1024" loading="lazy"></div>
-<div class="garden-plant" data-plant="1" style="--i:1"><img class="plant-body" src="assets/journey-plant.png" alt="" width="1024" height="1536" loading="lazy"><img class="plant-bloom" src="assets/journey-flower.png" alt="" width="1024" height="1024" loading="lazy"></div>
-<div class="garden-plant" data-plant="2" style="--i:2"><img class="plant-body" src="assets/journey-plant.png" alt="" width="1024" height="1536" loading="lazy"><img class="plant-bloom" src="assets/journey-flower.png" alt="" width="1024" height="1024" loading="lazy"></div>
-<div class="garden-plant" data-plant="3" style="--i:3"><img class="plant-body" src="assets/journey-plant.png" alt="" width="1024" height="1536" loading="lazy"><img class="plant-bloom" src="assets/journey-flower.png" alt="" width="1024" height="1024" loading="lazy"></div>
-<div class="garden-plant" data-plant="4" style="--i:4"><img class="plant-body" src="assets/journey-plant.png" alt="" width="1024" height="1536" loading="lazy"><img class="plant-bloom" src="assets/journey-flower.png" alt="" width="1024" height="1024" loading="lazy"></div>
-<div class="garden-plant" data-plant="5" style="--i:5"><img class="plant-body" src="assets/journey-plant.png" alt="" width="1024" height="1536" loading="lazy"><img class="plant-bloom" src="assets/journey-flower.png" alt="" width="1024" height="1024" loading="lazy"></div>
-<div class="garden-plant" data-plant="6" style="--i:6"><img class="plant-body" src="assets/journey-plant.png" alt="" width="1024" height="1536" loading="lazy"><img class="plant-bloom" src="assets/journey-flower.png" alt="" width="1024" height="1024" loading="lazy"></div></div>
-            <div class="soil-bed" aria-hidden="true"></div>
-          </div>
-          <div class="life-action">
-            <button class="primary-button" data-panel="purchase">Bring a better flow home <span class="arrow-circle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-            <p>In development. Purchase and rental planned.</p>
-          </div>
-          <div class="life-progress" aria-hidden="true"><span>WATER</span><span class="life-progress-line"></span><span>LIFE</span></div>
-        </div>
-      </section>
-    </main>
-    <footer class="hero-footer"><span>Tic Tic · In development. Made for a better everyday.</span><span class="footer-wordmark">Every drop counts.<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C9 8 5 12 5 16a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/></svg></span></footer>
+  <!-- Fonts never block the page: if the font host is unreachable, the page uses fallback fonts. -->
+  <link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="site/site.css?v=studio-10">
+  <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+  <script type="module" src="site/home.js?v=studio-10"></script>
+<link rel="stylesheet" href="/shared/site-menu.css?v=3604f906ae"><script type="module" src="/shared/site-menu.js?v=3604f906ae"></script></head>
+<body class="tt-loading">
+  <a class="tt-skip" href="#main">Skip to content</a>
+  <div class="tt-loader" aria-hidden="true">
+    <div class="tt-loader-mark">
+      <svg class="tt-loader-drop" viewBox="0 0 7 9"></svg>
+      <span class="tt-loader-word" data-no-translate>Tic Tic</span>
+      <span class="tt-loader-count">000</span>
+    </div>
   </div>
+  <canvas class="tt-gl tt-gl-soft" aria-hidden="true"></canvas>
+  <canvas class="tt-gl" aria-hidden="true"></canvas>
 
-  <div class="media-credits"><details><summary>Film credits</summary><p>Plant watering: <a href="https://www.pexels.com/video/video-of-person-watering-the-plants-4725528/" target="_blank" rel="noopener">Kaboompics</a>. Floor cleaning: <a href="https://www.pexels.com/video/floor-being-mopped-6195524/" target="_blank" rel="noopener">Tima Miroshnichenko</a>. Used under the <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a>. Illustrative footage; no endorsement implied.</p></details></div>
-  <noscript><style>.reuse-tabs{display:none}.reuse-panel[hidden]{display:block}.impact-controls{display:none}</style></noscript>
+  <main id="main">
+    <section class="tt-hero" aria-labelledby="hero-title">
+      <!-- Each line fills the width. The chrome drop sits in the space the second line leaves free, so it never covers a word. -->
+      <h1 class="tt-hero-title d-xl" id="hero-title">
+        <span class="line j"><span>Save the first</span></span>
+        <span class="line"><span class="tt-hero-gap">drops for<span class="gl-anchor tt-hero-drop" data-gl="hero-a" aria-hidden="true"></span></span></span>
+        <span class="line"><span>a second life</span></span>
+      </h1>
+      <div class="tt-hero-band">
+        <div class="gl-anchor tt-hero-shower" data-gl="hero-b" aria-hidden="true"><img class="tt-gl-fallback" src="site/img/shower-head.webp" alt="" loading="lazy"></div>
+        <p class="tt-hero-note">Tic Tic is a shower attachment that catches the cold water you run while waiting for warmth, so it can be used again.</p>
+      </div>
+      <div class="tt-scroll-cue" aria-hidden="true"><span>Scroll</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+    </section>
 
-  <dialog id="detail-dialog" aria-labelledby="dialog-title">
-    <button class="close-button" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    <div class="dialog-kicker">Tic Tic<span>.</span></div>
-    <h2 id="dialog-title"></h2>
-    <div id="dialog-content"></div>
-  </dialog>
+    <section class="tt-showcase" id="product" aria-label="What Tic Tic does">
+      <!-- Each chapter is one scene: a giant word, the object over it on a voxel pedestal and two
+           out-of-focus bits. Scenes drop in from the top and leave through the bottom as you scroll,
+           while the notes below fade from one chapter to the next. -->
+      <div class="tt-showcase-stage">
+        <div class="tt-scene is-live" aria-hidden="true">
+          <span class="tt-word">Collect</span>
+          <div class="gl-anchor tt-scene-bit l"></div>
+          <div class="gl-anchor tt-scene-base"></div>
+          <div class="gl-anchor tt-scene-object"><img class="tt-gl-fallback" src="site/img/pro-max.webp" alt="" loading="lazy"></div>
+          <div class="gl-anchor tt-scene-bit r"></div>
+        </div>
+        <div class="tt-scene" aria-hidden="true">
+          <span class="tt-word">Switch</span>
+          <div class="gl-anchor tt-scene-bit l"></div>
+          <div class="gl-anchor tt-scene-base"></div>
+          <div class="gl-anchor tt-scene-object"><img class="tt-gl-fallback" src="site/img/hand-shower.webp" alt="" loading="lazy"></div>
+          <div class="gl-anchor tt-scene-bit r"></div>
+        </div>
+        <div class="tt-scene" aria-hidden="true">
+          <span class="tt-word">Track</span>
+          <div class="gl-anchor tt-scene-bit l"></div>
+          <div class="gl-anchor tt-scene-base"></div>
+          <div class="gl-anchor tt-scene-object"></div>
+          <div class="gl-anchor tt-scene-bit r"></div>
+        </div>
+        <div class="tt-scene" aria-hidden="true">
+          <span class="tt-word">Reuse</span>
+          <div class="gl-anchor tt-scene-bit l"></div>
+          <div class="gl-anchor tt-scene-base"></div>
+          <div class="gl-anchor tt-scene-object"></div>
+          <div class="gl-anchor tt-scene-bit r"></div>
+        </div>
+        <article class="tt-chapter is-active">
+          <div class="tt-chapter-meta"><span class="tt-pill">Pro Max</span><span>Tank / 6 L / Removable</span></div>
+          <div class="tt-chapter-copy"><h2>Collection tank</h2><p>The first cold water fills a clear, removable tank instead of the drain. Pro Max holds 6 litres; Pro holds 4.</p></div>
+          <a class="tt-btn" href="product/">Explore in 3D<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+        </article>
+        <article class="tt-chapter">
+          <div class="tt-chapter-meta"><span class="tt-pill">Valve</span><span>Temperature / Automatic</span></div>
+          <div class="tt-chapter-copy"><h2>Temperature switch</h2><p>When the water reaches the temperature you chose, the valve sends it to the showerhead and the app tells you it is ready.</p></div>
+          <a class="tt-btn" href="#how">How it works<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+        </article>
+        <article class="tt-chapter">
+          <div class="tt-chapter-meta"><span class="tt-pill">App</span><span>Overview / Controls / Settings</span></div>
+          <div class="tt-chapter-copy"><h2>Companion app</h2><p>Every shower adds to your household total. See the litres you kept, the water temperature and the money saved.</p></div>
+          <a class="tt-btn" href="demo/">Try the app demo<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+        </article>
+        <article class="tt-chapter">
+          <div class="tt-chapter-meta"><span class="tt-pill">Home</span><span>Plants / Floors / Laundry</span></div>
+          <div class="tt-chapter-copy"><h2>Second life</h2><p>Pour it into a watering can, fill the mop bucket, or use it for laundry with a compatible reuse system.</p></div>
+          <a class="tt-btn" href="#estimate">Estimate your savings<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="tt-section tt-statement" aria-labelledby="statement-title">
+      <h2 class="d-lg" id="statement-title" data-rise>Showers start cold. Tic Tic keeps that water.</h2>
+      <p class="d-lg" data-rise>Warm water goes to you. Cold water waits in the tank for plants, floors and laundry.</p>
+      <p class="tt-statement-note" data-rise>Designed for water-conscious households, especially where water costs are high. Tic Tic is in development, and orders are not open yet.</p>
+      <div class="tt-grid tt-lists">
+        <div class="tt-list" data-rise><span class="tt-pill">Features</span><ul><li>Automatic water collection</li><li>Temperature-controlled switch</li><li>App alert when the water is ready</li><li>Litres recorded in the app</li><li>Pull-out tank with a silver handle</li><li>Free built-in AI</li></ul></div>
+        <div class="tt-list" data-rise><span class="tt-pill">Pro</span><ul><li>4 L tank</li><li>14-day battery</li><li>Two physical switches</li><li>Connected iPhone app</li><li>$49.90</li></ul></div>
+        <div class="tt-list" data-rise><span class="tt-pill">Pro Max</span><ul><li>6 L tank</li><li>31-day battery</li><li>Built-in screen and power switch</li><li>Personalized iPhone app</li><li>$69.99</li></ul></div>
+      </div>
+    </section>
+
+    <section class="tt-reel" aria-label="Reuse film">
+      <div class="tt-reel-sticky">
+        <div class="tt-reel-frame">
+          <video class="tt-reel-video" muted loop playsinline preload="none" poster="https://images.pexels.com/videos/4725528/hand-holding-pouring-pouring-water-4725528.jpeg?auto=compress&amp;w=1600" aria-label="Reuse idea: watering plants with a watering can">
+            <source src="https://videos.pexels.com/video-files/4725528/4725528-hd_1280_720_30fps.mp4" type="video/mp4">
+          </video>
+          <span class="tt-pill">Stock footage</span>
+          <p class="tt-reel-caption">Reuse idea: give your plants the next drop.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tt-section tt-team" aria-labelledby="team-title">
+      <div class="tt-grid tt-team-head">
+        <h2 class="d-lg" id="team-title" data-rise>Five roles. One small idea about water.</h2>
+        <div class="tt-team-notes" data-rise>
+          <p>Strategy, marketing, technology, finance and product design, each working toward a practical way for households to recover shower warm-up water.</p>
+          <p>What we will measure: litres collected and reused, diversion accuracy, leaks and continued use.</p>
+          <a class="tt-btn tt-btn-light" href="team/">Meet the team<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+      <ul class="tt-cards" data-native-scroll>
+        <li class="tt-card"><img src="images/team/ceo-julia-jin.jpg" alt="Julia Jin" loading="lazy" style="object-position:50% 12%"><b>Julia Jin</b><span>Chief Executive Officer</span></li>
+        <li class="tt-card"><img src="images/team/cmo-jared-cao.png" alt="Jared Cao" loading="lazy" style="object-position:50% 12%"><b>Jared Cao</b><span>Chief Marketing Officer</span></li>
+        <li class="tt-card"><img src="images/team/cto-carson-shao.png" alt="Carson Shao" loading="lazy" style="object-position:50% 6%"><b>Carson Shao</b><span>Chief Technology Officer</span></li>
+        <li class="tt-card"><img src="images/team/cfo-sharron-liu.jpg" alt="Sharron Liu" loading="lazy" style="object-position:50% 12%"><b>Sharron Liu</b><span>Chief Financial Officer</span></li>
+        <li class="tt-card"><img src="images/team/cpo-chloe-feng.jpg" alt="Chloe Feng" loading="lazy" style="object-position:50% 12%"><b>Chloe Feng</b><span>Chief Product Officer</span></li>
+      </ul>
+    </section>
+
+    <section class="tt-section tt-grid tt-split" aria-labelledby="visible-title">
+      <h2 class="d-lg" id="visible-title" data-rise>Water made visible</h2>
+      <p data-rise>Warm-up water usually disappears before anyone notices it. Tic Tic keeps it in a clear tank, shows the level, and adds it to your household total.</p>
+    </section>
+
+    <section class="tt-wall" aria-labelledby="wall-title">
+      <h2 class="sr-only" id="wall-title">Where the water goes next</h2>
+      <ul>
+        <li><span class="w">Water plants<span class="gl-anchor" data-gl="wall-flower" aria-hidden="true"></span></span></li>
+        <li><span class="w">Clean floors<span class="gl-anchor" data-gl="wall-bucket" aria-hidden="true"></span></span></li>
+        <li><span class="w">Do laundry<span class="gl-anchor" data-gl="wall-washer" aria-hidden="true"></span></span></li>
+      </ul>
+      <p class="tt-wall-caption">Collected water is for plants, cleaning and laundry, not for drinking.</p>
+    </section>
+
+    <section class="tt-section tt-capabilities" id="how" aria-labelledby="how-title">
+      <h2 class="d-lg" id="how-title" data-rise>We turn the wait for warm water into water you can use again.</h2>
+      <ul class="tt-rows">
+        <li><a href="product/"><span>Collects warm-up water automatically</span><span class="tags">Tank, Valve</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+        <li><a href="product/"><span>Switches at the temperature you choose</span><span class="tags">Temperature, Valve</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+        <li><a href="demo/"><span>Alerts you in the app when the water is ready</span><span class="tags">App, Reminder</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+        <li><a href="demo/"><span>Records every litre you keep</span><span class="tags">App, Household</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+        <li><a href="product/"><span>Pull-out tank with a silver handle</span><span class="tags">Tank, 4 L or 6 L</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+        <li><a href="pricing/"><span>Built-in screen on Pro Max</span><span class="tags">Display, Pro Max</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="tt-section tt-explore" aria-labelledby="explore-title">
+      <div class="tt-explore-head">
+        <h2 class="d-xl" id="explore-title">Explore</h2>
+        <span class="tt-pill">In development</span>
+      </div>
+      <ul class="tt-explore-list">
+        <li><a href="product/">
+          <figure class="tt-thumb-duo" style="grid-template-columns:1fr"><img src="site/img/pro-max.webp" alt="" loading="lazy"><span class="tags"><span class="tt-pill">3D</span><span class="tt-pill">Interactive</span></span></figure>
+          <h3>Open the cover, slide out the tank and trace the wiring in 3D</h3>
+          <p class="meta"><b>The product</b> • 7 views</p>
+        </a></li>
+        <li><a href="demo/">
+          <figure class="tt-thumb-phone"><span class="phone"><img src="site/img/app-demo.jpg" alt="" loading="lazy"></span><span class="tags"><span class="tt-pill">App</span><span class="tt-pill">Demo</span></span></figure>
+          <h3>Try the companion app with sample showers, members and water prices</h3>
+          <p class="meta"><b>App demo</b> • Sample data</p>
+        </a></li>
+        <li><a href="pricing/">
+          <figure class="tt-thumb-duo"><img src="site/img/pro.webp" alt="" loading="lazy"><img src="site/img/pro-max.webp" alt="" loading="lazy"><span class="tags"><span class="tt-pill">Pro</span><span class="tt-pill">Pro Max</span></span></figure>
+          <h3>Compare Pro and Pro Max: tank, battery, controls and price</h3>
+          <p class="meta"><b>Pricing</b> • From $49.90</p>
+        </a></li>
+        <li><a href="team/">
+          <figure class="tt-thumb-team"><img src="images/team/ceo-julia-jin.jpg" alt="" loading="lazy"><img src="images/team/cmo-jared-cao.png" alt="" loading="lazy"><img src="images/team/cto-carson-shao.png" alt="" loading="lazy"><img src="images/team/cfo-sharron-liu.jpg" alt="" loading="lazy"><img src="images/team/cpo-chloe-feng.jpg" alt="" loading="lazy"><span class="tags"><span class="tt-pill">Team</span></span></figure>
+          <h3>Meet the five people behind Tic Tic</h3>
+          <p class="meta"><b>Our team</b> • 5 roles</p>
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="tt-section tt-grid tt-estimate" id="estimate" aria-labelledby="estimate-title">
+      <h2 class="d-lg" id="estimate-title" data-rise>How much water could your home keep in a year?</h2>
+      <form class="tt-form" id="estimate-form" novalidate>
+        <label class="tt-field" for="litres-input"><span>Litres reused per shower</span>
+          <input id="litres-input" name="litres" type="number" inputmode="decimal" min="1" max="15" step="0.5" value="5" aria-describedby="estimate-note">
+        </label>
+        <fieldset class="tt-field">
+          <legend>Showers per day</legend>
+          <div class="tt-chips">
+            <label><input type="radio" name="showers" value="1"><span>1</span></label>
+            <label><input type="radio" name="showers" value="2" checked><span>2</span></label>
+            <label><input type="radio" name="showers" value="3"><span>3</span></label>
+            <label><input type="radio" name="showers" value="4"><span>4</span></label>
+            <label><input type="radio" name="showers" value="5"><span>5</span></label>
+            <label><input type="radio" name="showers" value="6"><span>6</span></label>
+          </div>
+        </fieldset>
+        <div class="tt-result">
+          <div><output id="annual-water" for="litres-input">3,650</output><small>litres a year</small></div>
+          <small id="impact-formula">5 L × 2 showers × 365 days</small>
+        </div>
+        <span class="sr-only" role="status" id="estimate-announcement"></span>
+        <div class="tt-form-foot">
+          <p id="estimate-note">Illustrative estimate, not measured Tic Tic performance. Assumes this amount is collected and reused every shower, every day.</p>
+          <a class="tt-btn" href="pricing/">Compare models<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+        </div>
+      </form>
+    </section>
+  </main>
+  <tic-site-footer></tic-site-footer>
 </body>
 </html>
