@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c9d2e7">
-  <script src="site/boot.js?v=studio-10"></script>
+  <script src="site/boot.js?v=studio-12"></script>
   <meta name="description" content="Tic Tic is a shower attachment in development. It catches the cold water that runs while your shower warms up, so it can be used again.">
   <title>Tic Tic — Save the first drops for a second life</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9'%3E%3Cpath fill='%23181520' d='M3 0h1v1h1v2h1v2h1v3H6v1H1V8H0V5h1V3h1V1h1z'/%3E%3C/svg%3E">
@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fonts never block the page: if the font host is unreachable, the page uses fallback fonts. -->
   <link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="site/site.css?v=studio-10">
+  <link rel="stylesheet" href="site/site.css?v=studio-12">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-  <script type="module" src="site/home.js?v=studio-10"></script>
-<link rel="stylesheet" href="/shared/site-menu.css?v=3604f906ae"><script type="module" src="/shared/site-menu.js?v=3604f906ae"></script></head>
+  <script type="module" src="site/home.js?v=studio-12"></script>
+<link rel="stylesheet" href="/shared/site-menu.css?v=7e6e167d9b"><script type="module" src="/shared/site-menu.js?v=7e6e167d9b"></script></head>
 <body class="tt-loading">
   <a class="tt-skip" href="#main">Skip to content</a>
   <div class="tt-loader" aria-hidden="true">
@@ -110,34 +110,62 @@
       </div>
     </section>
 
-    <section class="tt-reel" aria-label="Reuse film">
+    <section class="tt-reel" aria-label="The Tic Tic film">
+      <!-- The film plays silently while it is on screen. One click starts it again with sound (site/film.js).
+           Captions are page text from site/film/captions.json, so they follow the site language. -->
       <div class="tt-reel-sticky">
         <div class="tt-reel-frame">
-          <video class="tt-reel-video" muted loop playsinline preload="none" poster="https://images.pexels.com/videos/4725528/hand-holding-pouring-pouring-water-4725528.jpeg?auto=compress&amp;w=1600" aria-label="Reuse idea: watering plants with a watering can">
-            <source src="https://videos.pexels.com/video-files/4725528/4725528-hd_1280_720_30fps.mp4" type="video/mp4">
+          <video class="tt-reel-video" muted loop playsinline preload="none" poster="site/film/poster.jpg" aria-label="The Tic Tic film">
+            <source src="site/film/tictic-film-tall.mp4" type="video/mp4" media="(max-width:900px) and (orientation:portrait)">
+            <source src="site/film/tictic-film-540.mp4" type="video/mp4" media="(max-width:900px)">
+            <source src="site/film/tictic-film-1080.mp4" type="video/mp4">
           </video>
-          <span class="tt-pill">Stock footage</span>
-          <p class="tt-reel-caption">Reuse idea: give your plants the next drop.</p>
+          <p class="tt-film-caption" data-no-translate aria-hidden="true"></p>
+          <button class="tt-film-hit" type="button" data-no-translate aria-label="Watch with sound"></button>
+          <button class="tt-film-pause" type="button" data-no-translate aria-label="Pause film"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="pause" d="M2 1h3.4v12H2zM8.6 1H12v12H8.6z"/><path class="play" d="M3 1l9.5 6L3 13z"/></svg></button>
+          <span class="tt-film-bar" aria-hidden="true"><i></i></span>
         </div>
+        <div class="gl-anchor tt-film-anchor" aria-hidden="true"></div>
+        <span class="tt-film-tag" data-no-translate aria-hidden="true"></span>
+        <p class="sr-only">Film narration: You turn on the water, and wait. During those seconds, the water is clean and usable. But in most bathrooms it has only one destination: the drain. So we created Tic Tic. If the incoming water is still below your temperature, Tic Tic redirects it into the storage tank. Once the target temperature is reached, the system switches the water path and prepares the shower for use. For the water, the outcome changes completely. Tic Tic asks a different question: while we wait, can that water still have a purpose? Catch the flow. Let savings grow.</p>
       </div>
     </section>
 
-    <section class="tt-section tt-team" aria-labelledby="team-title">
-      <div class="tt-grid tt-team-head">
-        <h2 class="d-lg" id="team-title" data-rise>Five roles. One small idea about water.</h2>
-        <div class="tt-team-notes" data-rise>
-          <p>Strategy, marketing, technology, finance and product design, each working toward a practical way for households to recover shower warm-up water.</p>
-          <p>What we will measure: litres collected and reused, diversion accuracy, leaks and continued use.</p>
-          <a class="tt-btn tt-btn-light" href="team/">Meet the team<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+    <section class="tt-fly" aria-labelledby="team-title">
+      <!-- The headline stays put while the five portraits fly past on frosted cards (site/fly.js).
+           Without scripts, or with reduced motion, the cards are a plain row. -->
+      <div class="tt-fly-stage">
+        <div class="tt-grid tt-fly-head">
+          <h2 class="d-xl" id="team-title">Five roles. One small idea about water.</h2>
+          <div class="tt-team-notes">
+            <p>Strategy, marketing, technology, finance and product design, each working toward a practical way for households to recover shower warm-up water.</p>
+            <p>What we will measure: litres collected and reused, diversion accuracy, leaks and continued use.</p>
+            <a class="tt-btn tt-btn-light" href="team/">Meet the team<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+          </div>
         </div>
+        <ul class="tt-fly-cards" data-native-scroll>
+          <li class="tt-fly-card"><a href="team/#julia-jin">
+            <figure><img src="images/team/card/ceo-julia-jin.jpg" alt="Portrait of Julia Jin" loading="lazy" draggable="false" style="object-position:50% 12%"><span class="tt-pill">CEO</span></figure>
+            <b>Julia Jin</b><span>Chief Executive Officer</span><p>Vision, strategy and partnerships</p>
+          </a></li>
+          <li class="tt-fly-card"><a href="team/#jared-cao">
+            <figure><img src="images/team/card/cmo-jared-cao.jpg" alt="Portrait of Jared Cao" loading="lazy" draggable="false" style="object-position:50% 12%"><span class="tt-pill">CMO</span></figure>
+            <b>Jared Cao</b><span>Chief Marketing Officer</span><p>Customer research and brand</p>
+          </a></li>
+          <li class="tt-fly-card"><a href="team/#carson-shao">
+            <figure><img src="images/team/card/cto-carson-shao.jpg" alt="Portrait of Carson Shao" loading="lazy" draggable="false" style="object-position:50% 6%"><span class="tt-pill">CTO</span></figure>
+            <b>Carson Shao</b><span>Chief Technology Officer</span><p>Sensing, valves and control</p>
+          </a></li>
+          <li class="tt-fly-card"><a href="team/#sharron-liu">
+            <figure><img src="images/team/card/cfo-sharron-liu.jpg" alt="Portrait of Sharron Liu" loading="lazy" draggable="false" style="object-position:50% 12%"><span class="tt-pill">CFO</span></figure>
+            <b>Sharron Liu</b><span>Chief Financial Officer</span><p>Costs, budgets and pricing</p>
+          </a></li>
+          <li class="tt-fly-card"><a href="team/#chloe-feng">
+            <figure><img src="images/team/card/cpo-chloe-feng.jpg" alt="Portrait of Chloe Feng" loading="lazy" draggable="false" style="object-position:50% 12%"><span class="tt-pill">CPO</span></figure>
+            <b>Chloe Feng</b><span>Chief Product Officer</span><p>Form, storage and daily use</p>
+          </a></li>
+        </ul>
       </div>
-      <ul class="tt-cards" data-native-scroll>
-        <li class="tt-card"><img src="images/team/ceo-julia-jin.jpg" alt="Julia Jin" loading="lazy" style="object-position:50% 12%"><b>Julia Jin</b><span>Chief Executive Officer</span></li>
-        <li class="tt-card"><img src="images/team/cmo-jared-cao.png" alt="Jared Cao" loading="lazy" style="object-position:50% 12%"><b>Jared Cao</b><span>Chief Marketing Officer</span></li>
-        <li class="tt-card"><img src="images/team/cto-carson-shao.png" alt="Carson Shao" loading="lazy" style="object-position:50% 6%"><b>Carson Shao</b><span>Chief Technology Officer</span></li>
-        <li class="tt-card"><img src="images/team/cfo-sharron-liu.jpg" alt="Sharron Liu" loading="lazy" style="object-position:50% 12%"><b>Sharron Liu</b><span>Chief Financial Officer</span></li>
-        <li class="tt-card"><img src="images/team/cpo-chloe-feng.jpg" alt="Chloe Feng" loading="lazy" style="object-position:50% 12%"><b>Chloe Feng</b><span>Chief Product Officer</span></li>
-      </ul>
     </section>
 
     <section class="tt-section tt-grid tt-split" aria-labelledby="visible-title">
@@ -189,7 +217,7 @@
           <p class="meta"><b>Pricing</b> • From $49.90</p>
         </a></li>
         <li><a href="team/">
-          <figure class="tt-thumb-team"><img src="images/team/ceo-julia-jin.jpg" alt="" loading="lazy"><img src="images/team/cmo-jared-cao.png" alt="" loading="lazy"><img src="images/team/cto-carson-shao.png" alt="" loading="lazy"><img src="images/team/cfo-sharron-liu.jpg" alt="" loading="lazy"><img src="images/team/cpo-chloe-feng.jpg" alt="" loading="lazy"><span class="tags"><span class="tt-pill">Team</span></span></figure>
+          <figure class="tt-thumb-team"><img src="images/team/card/ceo-julia-jin.jpg" alt="" loading="lazy"><img src="images/team/card/cmo-jared-cao.jpg" alt="" loading="lazy"><img src="images/team/card/cto-carson-shao.jpg" alt="" loading="lazy"><img src="images/team/card/cfo-sharron-liu.jpg" alt="" loading="lazy"><img src="images/team/card/cpo-chloe-feng.jpg" alt="" loading="lazy"><span class="tags"><span class="tt-pill">Team</span></span></figure>
           <h3>Meet the five people behind Tic Tic</h3>
           <p class="meta"><b>Our team</b> • 5 roles</p>
         </a></li>

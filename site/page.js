@@ -1,5 +1,5 @@
-import { createStage, voxels, ART, materials, roundDepth, floater, THREE } from './gl.js?v=studio-10';
-import { preloader, smoothScroll, reveals, atmosphere, dialogs, fontsReady } from './site.js?v=studio-10';
+import { createStage, voxels, ART, materials, roundDepth, floater, THREE } from './gl.js?v=studio-12';
+import { preloader, smoothScroll, reveals, atmosphere, dialogs, fontsReady } from './site.js?v=studio-12';
 
 /* Our team, Pricing and App demo share this script. */
 const page = document.body.dataset.page;

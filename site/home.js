@@ -1,5 +1,7 @@
-import { createStage, voxels, ART, materials, platform, appCards, loadDevice, loadShower, spray, roundDepth, floater as floaterAt, THREE } from './gl.js?v=studio-10';
-import { preloader, smoothScroll, reveals, atmosphere, playWhenVisible, sectionProgress, reducedMotion, onFrame, fontsReady } from './site.js?v=studio-10';
+import { createStage, voxels, ART, materials, platform, appCards, loadDevice, loadShower, spray, roundDepth, floater as floaterAt, THREE } from './gl.js?v=studio-12';
+import { preloader, smoothScroll, reveals, atmosphere, sectionProgress, reducedMotion, onFrame, fontsReady } from './site.js?v=studio-12';
+import { filmPlayer } from './film.js?v=studio-12';
+import { flyCards } from './fly.js?v=studio-12';
 import { annualReuse } from '../water-estimate.mjs';
 
 const q = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
@@ -21,29 +23,8 @@ preloader([fontsReady(), device, showers]);
 smoothScroll();
 atmosphere();
 reveals();
-playWhenVisible(qa('video'));
-
-/* If the stock film can't load (offline, or the host is blocked), a local still takes its place. */
-const reelVideo = q('.tt-reel-video');
-if (reelVideo) {
-  const frame = reelVideo.closest('.tt-reel-frame');
-  let started = false, timer = 0;
-  const fallback = () => {
-    if (started || frame.classList.contains('is-fallback')) return;
-    frame.classList.add('is-fallback');
-    reelVideo.pause();
-    const caption = frame.querySelector('.tt-reel-caption');
-    if (caption) caption.textContent = 'Reuse idea: a fresh start for laundry day.';
-    const label = frame.querySelector('.tt-pill');
-    if (label) label.textContent = 'Illustrative image';
-  };
-  reelVideo.addEventListener('playing', () => { started = true; clearTimeout(timer); });
-  reelVideo.addEventListener('error', fallback, true);
-  reelVideo.querySelector('source')?.addEventListener('error', fallback);
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting && !started && !timer && !reducedMotion.matches) timer = setTimeout(fallback, 9000);
-  }, { threshold: .15 }).observe(frame);
-}
+filmPlayer(q('.tt-reel-frame'), { stage, voxels, materials, THREE });
+flyCards(q('.tt-fly'));
 
 /* ---------- Hero ---------- */
 const cue = q('.tt-scroll-cue');
@@ -261,19 +242,13 @@ function updateShowcase() {
 
 /* ---------- Scroll-driven pieces ---------- */
 const reel = q('.tt-reel'), reelFrame = q('.tt-reel-frame');
-const cards = qa('.tt-card');
-const team = q('.tt-cards');
 onFrame(() => {
   updateShowcase();
   if (reel && !reducedMotion.matches) {
-    const r = reel.getBoundingClientRect();
-    const k = ease((innerHeight - r.top) / (innerHeight * 1.25));
+    // The film frame arrives small and tilted, then swings flat as it fills the screen.
+    const k = ease((innerHeight - reel.getBoundingClientRect().top) / (innerHeight * 1.25));
     reelFrame.style.setProperty('--reel', (.62 + .38 * k).toFixed(4));
-  }
-  if (team && !reducedMotion.matches && innerWidth > 900) {
-    const r = team.getBoundingClientRect();
-    const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-    cards.forEach((card, i) => card.style.setProperty('--fy', `${(k * (60 + i * 38) * (i % 2 ? -1 : 1)).toFixed(1)}px`));
+    reelFrame.style.setProperty('--tilt', (1 - k).toFixed(4));
   }
 });
 

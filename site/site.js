@@ -108,17 +108,6 @@ export function atmosphere() {
   set();
 }
 
-/* Muted films play only while on screen. */
-export function playWhenVisible(videos) {
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(entries => entries.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting && !reducedMotion.matches && !navigator.connection?.saveData) { v.preload = 'auto'; v.play().catch(() => {}); }
-    else v.pause();
-  }), { threshold: .15 });
-  videos.forEach(v => io.observe(v));
-}
-
 /* <button data-open="id"> opens <dialog id>; clicks outside or Close shut it. */
 export function dialogs() {
   document.addEventListener('click', e => {

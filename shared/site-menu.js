@@ -1,4 +1,4 @@
-import {getLanguage,setLanguage,t} from './site-language.js?v=3604f906ae';
+import {getLanguage,setLanguage,t} from './site-language.js?v=7e6e167d9b';
 
 /* Shared chrome for all five pages: a quiet fixed header (logo left, spaced
    uppercase links right, full-screen menu on small screens) and one footer. */
@@ -67,12 +67,14 @@ class TicSiteMenu extends HTMLElement{
     const links=cls=>routes.map(([id,label,path])=>`<a class="${cls}" href="${new URL(path,root)}"${current===id?' aria-current="page"':''}>${t(label)}</a>`).join('');
     const languages=`<div class="lang" role="group" aria-label="${t('Language')}"><button data-lang="en" aria-pressed="${lang==='en'}" lang="en">EN</button><button data-lang="zh" aria-pressed="${lang==='zh'}" lang="zh-Hans">中文</button></div>`;
     this.shadowRoot.innerHTML=`<style>
-      :host{position:fixed;inset:0 0 auto 0;z-index:1000;display:block;color:var(--tt-ink,#181520);font-family:var(--tt-text,Inter,sans-serif)}
+      /* Only the bar and the open menu take clicks. The host keeps its height while the bar is tucked away. */
+      :host{position:fixed;inset:0 0 auto 0;z-index:1000;display:block;pointer-events:none;color:var(--tt-ink,#181520);font-family:var(--tt-text,Inter,sans-serif)}
       *{box-sizing:border-box}
       a,button{color:inherit;-webkit-tap-highlight-color:transparent}
       a{text-decoration:none}
       button{font:inherit;background:none;border:0;padding:0;cursor:pointer}
       :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+      .bar,.overlay{pointer-events:auto}
       .bar{position:relative;z-index:2;display:flex;align-items:center;gap:32px;padding:22px var(--tt-pad,20px);transition:transform .55s var(--tt-ease,cubic-bezier(.22,1,.36,1)),background-color .3s}
       .bar.tucked{transform:translateY(-110%)}
       /* Once the page moves, the header gets its own glass so it never sits bare on top of text. */
@@ -132,7 +134,6 @@ class TicSiteFooter extends HTMLElement{
     this.innerHTML=`<footer class="tt-footer">
       <nav class="tt-footer-links" aria-label="Footer">${routes.map(link).join('')}</nav>
       <div class="tt-footer-credits">
-        <p>Reuse films from Pexels by <a href="https://www.pexels.com/video/video-of-person-watering-the-plants-4725528/" target="_blank" rel="noopener">Kaboompics</a> and <a href="https://www.pexels.com/video/floor-being-mopped-6195524/" target="_blank" rel="noopener">Tima Miroshnichenko</a>, used under the <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels License</a>.</p>
         <p>Product images are renders of a device in development.</p>
       </div>
       <div class="tt-footer-note">

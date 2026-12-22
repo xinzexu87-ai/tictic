@@ -1,0 +1,74 @@
+[
+  {
+    "en" : "You turn on the water, and wait.",
+    "from" : 0.070000000000000007,
+    "to" : 2.4199999999999999,
+    "zh" : "你打开水龙头，然后等待。"
+  },
+  {
+    "en" : "During those seconds, the water is clean and usable.",
+    "from" : 2.77,
+    "to" : 6.1200000000000001,
+    "zh" : "在这短短几秒里，流出的水干净可用。"
+  },
+  {
+    "en" : "But in most bathrooms it has only one destination: the drain.",
+    "from" : 6.2699999999999996,
+    "to" : 10.42,
+    "zh" : "但在大多数浴室里，它只有一个去处：下水道。"
+  },
+  {
+    "en" : "So we created Tic Tic.",
+    "from" : 10.59,
+    "to" : 12.890000000000001,
+    "zh" : "于是，我们打造了 Tic Tic。"
+  },
+  {
+    "en" : "If the incoming water is still below your temperature,",
+    "from" : 13.18,
+    "to" : 15.83,
+    "zh" : "如果水温还没有达到设定值，"
+  },
+  {
+    "en" : "Tic Tic redirects it into the storage tank.",
+    "from" : 15.93,
+    "to" : 18.43,
+    "zh" : "Tic Tic 会把水引入储水箱。"
+  },
+  {
+    "en" : "Once the target temperature is reached, the system switches the water path",
+    "from" : 18.579999999999998,
+    "to" : 22.699999999999999,
+    "zh" : "水温达标后，系统自动切换水路，"
+  },
+  {
+    "en" : "and prepares the shower for use.",
+    "from" : 22.780000000000001,
+    "to" : 25.280000000000001,
+    "zh" : "准备好淋浴出水。"
+  },
+  {
+    "en" : "For the water, the outcome changes completely.",
+    "from" : 25.460000000000001,
+    "to" : 28.510000000000002,
+    "zh" : "而对水来说，结局完全不同。"
+  },
+  {
+    "en" : "Tic Tic asks a different question: while we wait,",
+    "from" : 28.77,
+    "to" : 31.670000000000002,
+    "zh" : "Tic Tic 提出一个不一样的问题：在我们等待的时候，"
+  },
+  {
+    "en" : "can that water still have a purpose?",
+    "from" : 31.77,
+    "to" : 34.119999999999997,
+    "zh" : "这些水能不能还有用处？"
+  },
+  {
+    "en" : "Catch the flow. Let savings grow.",
+    "from" : 34.270000000000003,
+    "to" : 36.770000000000003,
+    "zh" : "接住水流，让节省不断累积。"
+  }
+]

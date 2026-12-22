@@ -4,6 +4,8 @@
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
+  // The saved language is known before any other script asks for it.
+  try { if (localStorage.getItem('tic-tic-language') === 'zh') root.lang = 'zh-Hans'; } catch (e) {}
   function release() {
     var loader = document.querySelector('.tt-loader');
     if (loader) loader.classList.add('is-done');

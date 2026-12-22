@@ -1,4 +1,4 @@
-import {dictionary,translateDynamic} from './translations.js?v=3604f906ae';
+import {dictionary,translateDynamic} from './translations.js?v=7e6e167d9b';
 const lowerDictionary=Object.fromEntries(Object.entries(dictionary).map(([key,value])=>[key.toLowerCase(),value]));
 const key='tic-tic-language';
 let language='en';try{language=localStorage.getItem(key)==='zh'?'zh':'en';}catch{}
@@ -31,4 +31,6 @@ export function setLanguage(next){language=next==='zh'?'zh':'en';try{localStorag
 window.addEventListener('storage',event=>{if(event.key===key)setLanguage(event.newValue)});
 window.addEventListener('message',event=>{if(event.origin===location.origin&&event.data?.type==='tic-language')setLanguage(event.data.language)});
 document.documentElement.lang=language==='zh'?'zh-Hans':'en';
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>translate(),{once:true});else translate();
+// Pages that fit type or label controls to the language hear about a saved choice the same way as about a new one.
+const start=()=>{translate();if(language!=='en')window.dispatchEvent(new CustomEvent('tic-language-change',{detail:language}));};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();

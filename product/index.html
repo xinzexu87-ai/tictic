@@ -1,20 +1,117 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#c9d2e7"/><meta name="description" content="Explore the Tic Tic shower attachment in 3D: run a sample shower, try the display, slide out the tank, lift the back cover and trace the water path and wiring."/><title>The product — Tic Tic</title><script src="../site/boot.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" media="print" onload="this.media='all'"/><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9'%3E%3Cpath fill='%23181520' d='M3 0h1v1h1v2h1v2h1v3H6v1H1V8H0V5h1V3h1V1h1z'/%3E%3C/svg%3E"/>  <script type="module" crossorigin src="./assets/main-hAe-AbdD.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/lcdCanvas-C_OZoUjl.js">
-  <link rel="stylesheet" crossorigin href="./assets/main-C2jR9Hcb.css">
-<link rel="stylesheet" href="/shared/site-menu.css?v=3604f906ae"><script type="module" src="/shared/site-menu.js?v=3604f906ae"></script></head><body>
-<header class="pe-hero" aria-labelledby="pe-title">
-  <h1 id="pe-title">Tic Tic<br>in three dimensions</h1>
-  <dl class="pe-meta">
-    <div><dt>Product</dt><dd>Tic Tic Pro Max</dd></div>
-    <div><dt>Model</dt><dd>34 CAD parts</dd></div>
-    <div><dt>Views</dt><dd>Shower, Product, Display, Tank, Interior, Water path, Wiring</dd></div>
-    <div><dt>Status</dt><dd>In development</dd></div>
-  </dl>
-  <dl class="pe-results">
-    <div><dt>How to explore</dt><dd>Drag to turn the device. Tap a marker for a close-up, slide out the tank, lift the back cover and isolate the water path or the wiring.</dd></div>
-    <a class="pe-jump" href="#explorer">Open the explorer</a>
-  </dl>
-</header>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#c9d2e7"/><meta name="description" content="See how the Tic Tic shower attachment works, part by part, then explore it in 3D: run a sample shower, try the display, slide out the tank, lift the back cover and trace the water path and wiring."/><title>The product — Tic Tic</title><script src="../site/boot.js?v=studio-12"></script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/><link rel="stylesheet" data-fonts href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Inter:opsz,wght@14..32,400..700&amp;display=swap" media="print" onload="this.media='all'"/><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9'%3E%3Cpath fill='%23181520' d='M3 0h1v1h1v2h1v2h1v3H6v1H1V8H0V5h1V3h1V1h1z'/%3E%3C/svg%3E"/>  <script type="module" crossorigin src="./assets/main-Bc3YQlcs.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/lcdCanvas-DZ0vKjQ5.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-B-zsKi5r.css">
+<link rel="stylesheet" href="/shared/site-menu.css?v=7e6e167d9b"><script type="module" src="/shared/site-menu.js?v=7e6e167d9b"></script></head><body>
+<!-- How it works, told by the model itself. The words live here; src/story draws the pictures behind them. -->
+<section class="ps" aria-label="How Tic Tic works">
+  <script>
+    /* The story needs WebGL. Without it, or if its script never arrives, the words stay as a plain page. */
+    (function (story) {
+      try {
+        var gl = document.createElement('canvas').getContext('webgl2');
+        if (!gl) return;
+        var end = gl.getExtension('WEBGL_lose_context'); if (end) end.loseContext();
+        story.classList.add('is-live');
+        setTimeout(function () { if (!('ready' in story.dataset)) story.classList.remove('is-live'); }, 9000);
+      } catch (e) {}
+    })(document.currentScript.parentNode);
+  </script>
+  <div class="ps-stage">
+    <canvas class="ps-canvas" aria-hidden="true"></canvas>
+    <ul class="ps-tags" aria-hidden="true">
+      <li data-tag="port"><i></i><b>Side port</b></li>
+      <li data-tag="inlet"><i></i><b>Inlet valve</b></li>
+      <li data-tag="meter"><i></i><b>Flow sensor</b></li>
+      <li data-tag="tankvalve"><i></i><b>Tank valve, open</b></li>
+      <li data-tag="tank"><i></i><b>Pull-out tank</b></li>
+      <li data-tag="probe"><i></i><b>Temperature probe</b></li>
+      <li data-tag="controller"><i></i><b>Controller</b></li>
+      <li data-tag="closed"><i></i><b>Tank valve, closed</b></li>
+      <li data-tag="top"><i></i><b>Top port</b></li>
+      <li data-tag="head"><i></i><b>Your shower head</b></li>
+      <li data-tag="level"><i></i><b>Clear tank, visible level</b></li>
+      <li data-tag="layercover"><i></i><b>Rear cover</b></li>
+      <li data-tag="layerpipes"><i></i><b>Water path</b></li>
+      <li data-tag="layerelectronics"><i></i><b>Electronics</b></li>
+      <li data-tag="layershell"><i></i><b>Housing</b></li>
+      <li data-tag="layerdrawer"><i></i><b>Tank and handle</b></li>
+    </ul>
+    <header class="ps-chapter ps-hero">
+      <h1 id="pe-title">Tic Tic<br>in three dimensions</h1>
+      <p>Scroll to build the device from its 34 parts, then follow the water through it.</p>
+      <div class="ps-actions">
+        <button class="ps-play ps-pill" type="button" aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="on" d="M3 1.5v11l9-5.5z"/><path class="off" d="M4 2v10M10 2v10"/></svg><span>Play the story</span></button>
+        <a class="ps-link" href="#explorer">Skip to the explorer</a>
+        <p class="ps-status" role="status"><span>Loading the model</span> <b data-no-translate>0%</b><span class="failed">The model did not load. The explanation below still works.</span></p>
+      </div>
+    </header>
+    <article class="ps-chapter">
+      <h2>34 parts.<br>One white box.</h2>
+      <p>Valves, sensors and electronics go in through the back. The tank slides in from the front. The housing is 296 mm wide, 345 mm tall and 170 mm deep.</p>
+    </article>
+    <article class="ps-chapter">
+      <h2>The first water is cold.</h2>
+      <p>It comes in through the side port, passes the inlet valve and runs through the flow sensor, which measures it.</p>
+    </article>
+    <article class="ps-chapter">
+      <h2>Tic Tic keeps it.</h2>
+      <p>While the water is below your temperature, the tank valve stays open and fills the tank instead of the drain.</p>
+    </article>
+    <article class="ps-chapter">
+      <h2>Warm enough?<br>It switches.</h2>
+      <p>The controller compares the water with your setting. When they match, the tank valve closes.</p>
+      <p class="ps-note">Wiring and sensor positions are illustrative.</p>
+    </article>
+    <article class="ps-chapter">
+      <h2>Warm water goes to you.</h2>
+      <p>With the tank closed, warm water rises through the top port to your shower head.</p>
+    </article>
+    <article class="ps-chapter">
+      <h2>Read it at a glance.</h2>
+      <p>On Pro Max, the screen shows the live temperature, your setting and the litres you have kept.</p>
+    </article>
+    <article class="ps-chapter">
+      <h2>Then use it again.</h2>
+      <p>Pull out the tank and pour. The water is for plants, floors and laundry, not for drinking.</p>
+    </article>
+    <article class="ps-chapter ps-wide">
+      <h2>Every part, out in the open.</h2>
+      <p>Five layers, from the rear cover to the tank.</p>
+    </article>
+    <article class="ps-chapter">
+      <h2>Your turn.</h2>
+      <p>Turn the device, open the back and trace every pipe and wire yourself.</p>
+      <div class="ps-actions"><a class="ps-pill" href="#explorer"><span>Open the explorer</span><svg viewBox="0 0 14 14" aria-hidden="true"><path class="off" d="M7 1v12M2 8l5 5 5-5"/></svg></a></div>
+    </article>
+    <dl class="ps-readout" aria-hidden="true">
+      <div><dt>Water</dt><dd data-value=""></dd></div>
+      <div><dt>Set to</dt><dd data-value=""></dd></div>
+      <div><dt>Kept</dt><dd data-value=""></dd></div>
+      <p>Simulated values</p>
+    </dl>
+    <nav class="ps-rail" aria-label="Chapters">
+      <button class="ps-play" type="button" aria-pressed="false" aria-label="Play the story"><svg viewBox="0 0 14 14" aria-hidden="true"><path class="on" d="M3 1.5v11l9-5.5z"/><path class="off" d="M4 2v10M10 2v10"/></svg></button>
+      <ol>
+        <li><button type="button" data-to="0"><span>Start</span></button></li>
+        <li><button type="button" data-to="1"><span>Assembly</span></button></li>
+        <li><button type="button" data-to="2"><span>Cold in</span></button></li>
+        <li><button type="button" data-to="3"><span>Collect</span></button></li>
+        <li><button type="button" data-to="4"><span>Switch</span></button></li>
+        <li><button type="button" data-to="5"><span>Shower</span></button></li>
+        <li><button type="button" data-to="6"><span>Screen</span></button></li>
+        <li><button type="button" data-to="7"><span>Reuse</span></button></li>
+        <li><button type="button" data-to="8"><span>Layers</span></button></li>
+        <li><button type="button" data-to="9"><span>Explore</span></button></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+<dl class="pe-meta">
+  <div><dt>Product</dt><dd>Tic Tic Pro Max</dd></div>
+  <div><dt>Model</dt><dd>34 CAD parts</dd></div>
+  <div><dt>Status</dt><dd>In development</dd></div>
+  <div><dt>How to explore</dt><dd>Drag to turn the device. Tap a marker for a close-up, slide out the tank, lift the back cover and isolate the water path or the wiring.</dd></div>
+</dl>
 <!-- data-header-clear: the site header steps aside so it never covers the explorer's controls. -->
 <section id="explorer" aria-label="Interactive 3D explorer" data-header-clear><div id="root"></div></section>
 <section class="pe-parts" aria-labelledby="pe-parts-title">
